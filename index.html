@@ -2,11 +2,11 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>Xuong Khi Tai 2.0 LEGEND - BY COKL006 - Boss Dia Nguc 50000 HP Phase 3</title>
+<title>Xuong Khi Tai 2.0 LEGEND - BY COKL006 - Boss Dia Nguc 50000 HP &amp; Vo Tan</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:Arial,sans-serif;background:#0d1117;color:#f0f6fc;padding:12px}
-  .box{max-width:1180px;margin:0 auto;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px}
+  .box{max-width:1200px;margin:0 auto;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px}
   .top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
   h3{margin:0;color:#58a6ff}
   .legend-badge{background:linear-gradient(90deg,#d29922,#f85149,#8957e5);color:#fff;padding:2px 8px;border-radius:5px;font-size:11px;vertical-align:middle;margin-left:4px;letter-spacing:0.3px}
@@ -14,25 +14,35 @@
   .ctrl-btn{background:#21262d;border:1px solid #30363d;padding:5px 10px;border-radius:6px;cursor:pointer;color:#fff;font-size:12px;font-weight:bold}
   .ctrl-btn.on{background:#1f6feb;border-color:#388bfd}
   .ctrl-btn.spd-2x{background:#8957e5;border-color:#a371f7}
-  .grid{display:grid;grid-template-columns:395px 1fr;gap:14px}
+  .ctrl-btn.lang-btn{background:#0f766e;border-color:#2dd4bf}
+  .grid{display:grid;grid-template-columns:405px 1fr;gap:14px}
   @media(max-width:940px){.grid{grid-template-columns:1fr}}
   .panel{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:12px}
   .row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}
   .row4{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:6px 0 10px}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 10px}
+  .td-pick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:6px 0 8px}
   button{padding:7px 8px;border:none;border-radius:6px;cursor:pointer;font-weight:bold;background:#21262d;color:#fff;font-size:12px}
   button.active{background:#1f6feb}
   button.mode-active{background:#8957e5}
   button.hell-active{background:#da3633}
+  button.endless-active{background:#0ea5e9;color:#06131c}
   button.tmove-active{background:#d29922;color:#0d1117}
+  button.sell-active{background:#e11d48;color:#fff;border-color:#fda4af}
   button.preset-btn{background:#1f2937;border:1px solid #374151;font-size:11px;padding:6px}
   button.preset-btn:hover{border-color:#60a5fa}
+  button.td-unit-btn{text-align:left;padding:6px 7px;border:1px solid #30363d;background:#161b22;font-size:11px;line-height:1.3}
+  button.td-unit-btn.td-selected{border-color:#38bdf8;background:#102a43;color:#e0f2fe}
   button:disabled{opacity:0.45;cursor:not-allowed}
   select{width:100%;padding:5px 7px;border-radius:6px;background:#161b22;color:#fff;border:1px solid #30363d;margin:3px 0 7px;font-size:12px}
   .slot-box{background:#161b22;border:1px solid #21262d;border-radius:6px;padding:6px 8px;margin-bottom:6px;font-size:12px}
   .slot-box b{color:#79c0ff}
   .hell-card{background:#161b22;border:1px solid #3b2326;border-radius:7px;padding:8px;margin-bottom:8px;font-size:12px}
   .hell-card b{color:#ff7b72}
+  .endless-card{background:#0b1926;border:1px solid #1e4976;border-radius:7px;padding:8px;margin-bottom:10px;font-size:12px}
+  .endless-hud-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:11px}
+  .endless-pill{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:4px 8px}
+  .endless-pill b{color:#38bdf8}
   .run{width:100%;background:#238636;margin-top:8px;padding:10px}
   .reset{width:100%;background:#6e7681;margin-top:6px;padding:8px}
   .fire-bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
@@ -47,13 +57,16 @@
   .bar-en{height:100%;background:#f85149;width:100%;transition:width 0.15s}
   .cd-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:#8b949e}
   .cd-tag{background:#161b22;border:1px solid #30363d;border-radius:5px;padding:3px 7px}
+  .ach-banner{margin-top:8px;background:#1c190a;border:1px solid #eab308;color:#fde047;border-radius:7px;padding:7px 10px;font-size:12px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+  .ach-locked{background:#161b22;border-color:#30363d;color:#94a3b8}
 </style>
 </head>
 <body>
 <div class="box">
   <div class="top-bar">
-    <h3>🛠️ XƯỞNG KHÍ TÀI 2.0 LEGEND - BY COKL006 <span class="legend-badge">LEGEND EDITION</span> • ĐỊA NGỤC 50000 HP • PHASE 3</h3>
+    <h3 id="mainTitle">🛠️ XƯỞNG KHÍ TÀI 2.0 LEGEND - BY COKL006 <span class="legend-badge">LEGEND EDITION</span> • ĐỊA NGỤC 50000 HP • VÔ TẬN (MAX 25)</h3>
     <div class="top-controls">
+      <button id="langBtn" class="ctrl-btn lang-btn">🌐 Ngôn ngữ: VI</button>
       <button id="spdBtn" class="ctrl-btn">⏩ Tốc độ: 1x</button>
       <button id="autoBtn" class="ctrl-btn">🎯 Auto-fire: TẮT</button>
       <button id="sndBtn" class="ctrl-btn on">🔊 Âm thanh: BẬT</button>
@@ -62,19 +75,38 @@
 
   <div class="grid">
     <div class="panel">
-      <b>Chế độ chiến đấu:</b>
+      <b id="lblBattleMode">Chế độ chiến đấu:</b>
       <div class="row4">
         <button id="mNormal" class="mode-active">Thường (400)</button>
         <button id="mSim">Mô phỏng</button>
         <button id="mTest">Thử nghiệm</button>
         <button id="mHell">🔥 Địa ngục (50000 HP)</button>
       </div>
+      <div class="row2" style="margin-top:-4px;margin-bottom:10px">
+        <button id="mEndless" style="grid-column:1 / -1">♾️ Vô tận (Thủ căn cứ 100 HP • 200 xu • Max 25)</button>
+      </div>
+
+      <div id="endlessSetup" class="endless-card" style="display:none">
+        <b style="color:#38bdf8" id="tdSetupTitle">♾️ VÔ TẬN — CHỌN 6 KHÍ TÀI (TỐI ĐA 25 CON • BÁN HOÀN 50% XU):</b>
+        <div id="tdSetupSub" style="font-size:11px;color:#93c5fd;margin-top:3px">
+          Đầu game: <b>200 xu</b> • Tăng: <b>20 xu</b> • Máy bay: <b>30 xu</b> • Tàu: <b>50 xu</b> • Tông căn cứ: <b>-20 HP</b> (100 HP).
+        </div>
+        <div id="tdUnitPicker" class="td-pick-grid"></div>
+        <div class="row2" style="margin:4px 0 6px">
+          <button type="button" id="tdModePlace" class="active" onclick="setTdToolMode('place')">➕ Đặt khí tài</button>
+          <button type="button" id="tdModeSell" onclick="setTdToolMode('sell')">💸 Bán khí tài (Hoàn 50%)</button>
+        </div>
+        <div id="tdSetupRules" style="font-size:11px;color:#cbd5e1;line-height:1.38">
+          • <b>Mốc địch:</b> Thường <b>200–500 HP</b> • Boss wave <b>20,000–30,000 HP</b> • 25 wave: <b>100,000 HP</b> • 50 wave: <b>500,000 HP</b> • Wave 100: <b>1,000,000 HP</b>.<br>
+          • Địch có thể gây hiệu ứng <b>Khựng 2–5 giây</b> tùy loại!
+        </div>
+      </div>
 
       <div id="hellSquadSetup" style="display:none;background:#1a1114;border:1px solid #6e2b2f;border-radius:7px;padding:8px;margin-bottom:10px">
-        <b style="color:#ff7b72">🔥 Đội hình 3 khí tài (Tùy chỉnh riêng từng chiếc):</b>
+        <b style="color:#ff7b72" id="hellSquadTitle">🔥 Đội hình 3 khí tài (Tùy chỉnh riêng từng chiếc):</b>
         <div class="row2" style="margin:6px 0">
-          <button type="button" class="preset-btn" onclick="applyHellPreset('balanced')">⚖️ Đội hình cân bằng</button>
-          <button type="button" class="preset-btn" onclick="applyHellPreset('heavy')">🚀 Hỏa lực mạnh</button>
+          <button type="button" class="preset-btn" id="preBalanced" onclick="applyHellPreset('balanced')">⚖️ Đội hình cân bằng</button>
+          <button type="button" class="preset-btn" id="preHeavy" onclick="applyHellPreset('heavy')">🚀 Hỏa lực mạnh</button>
         </div>
         <div class="row2" style="margin:0 0 6px">
           <button type="button" class="preset-btn" onclick="applyHellPreset('new_modern')">🛡️ M1A2 • F-22 • Zumwalt</button>
@@ -84,7 +116,7 @@
       </div>
 
       <div id="simTankMoveBox" style="display:none;background:#161b22;border:1px solid #30363d;border-radius:6px;padding:8px;margin-bottom:10px">
-        <b>🚜 Lối đánh xe tăng (Mô phỏng):</b>
+        <b id="lblSimTankMove">🚜 Lối đánh xe tăng (Mô phỏng):</b>
         <div class="row2" style="margin-bottom:2px">
           <button id="tmStand" class="tmove-active">Đứng yên xả đạn</button>
           <button id="tmRoam">Di chuyển rồi xả đạn</button>
@@ -92,7 +124,7 @@
       </div>
 
       <div id="enemySetup" style="display:none;background:#161b22;border:1px solid #30363d;border-radius:6px;padding:8px;margin-bottom:10px">
-        <b>🎯 Khí tài &amp; Giáp chiếc đối diện:</b>
+        <b id="lblEnemySetup">🎯 Khí tài &amp; Giáp chiếc đối diện:</b>
         <div class="row" style="margin-bottom:4px">
           <button id="eTank" class="active">Xe tăng</button>
           <button id="ePlane">Máy bay</button>
@@ -103,48 +135,48 @@
       </div>
 
       <div id="singleBuildBox">
-        <b>1. Loại khí tài của bạn:</b>
+        <b id="lblStep1">1. Loại khí tài của bạn:</b>
         <div class="row">
           <button id="bTank" class="active">Xe tăng</button>
           <button id="bPlane">Máy bay</button>
           <button id="bNaval">Tàu (Chiến/Ngầm)</button>
         </div>
 
-        <b>2. Chọn khí tài:</b>
+        <b id="lblStep2">2. Chọn khí tài:</b>
         <select id="unitSel"></select>
 
-        <b>3. Chọn Giáp / Vỏ bảo vệ (HP • Giảm dmg • Đánh chặn):</b>
+        <b id="lblStep3">3. Chọn Giáp / Vỏ bảo vệ (HP • Giảm dmg • Đánh chặn):</b>
         <select id="armorSel"></select>
       </div>
 
       <div id="landAirArea">
-        <b>4. Súng máy [Phím E] (Bắn loạt • Dmg 10–20 • Không hồi • Không nổ):</b>
+        <b id="lblStep4Land">4. Súng máy [Phím E] (Bắn loạt • Dmg 10–20 • Không hồi • Không nổ):</b>
         <select id="mgSel"></select>
 
         <div id="tankOnlyCannon">
-          <b>5. Nòng pháo chính [Phím Q] (Hồi 1.3–1.9s):</b>
+          <b id="lblStep5Tank">5. Nòng pháo chính [Phím Q] (Hồi 1.3–1.9s):</b>
           <select id="cannonSel"></select>
-          <b>6. Loại đạn (Dmg &lt;=50 • Crit 100–200 • Khắc chế giáp):</b>
+          <b id="lblStep6Tank">6. Loại đạn (Dmg &lt;=50 • Crit 100–200 • Khắc chế giáp):</b>
           <select id="ammoSel"></select>
         </div>
 
         <div id="planeOnlySlots" style="display:none">
-          <b>5. Lắp 3 khe vũ khí máy bay [X - C - V] (Hồi 3.0s):</b>
-          <div class="slot-box"><b>Khe [X]:</b><select id="pX"></select></div>
-          <div class="slot-box"><b>Khe [C]:</b><select id="pC"></select></div>
-          <div class="slot-box"><b>Khe [V]:</b><select id="pV"></select></div>
+          <b id="lblStep5Plane">5. Lắp 3 khe vũ khí máy bay [X - C - V] (Hồi 3.0s):</b>
+          <div class="slot-box"><b class="slot-x-lbl">Khe [X]:</b><select id="pX"></select></div>
+          <div class="slot-box"><b class="slot-c-lbl">Khe [C]:</b><select id="pC"></select></div>
+          <div class="slot-box"><b class="slot-v-lbl">Khe [V]:</b><select id="pV"></select></div>
         </div>
       </div>
 
       <div id="navalArea" style="display:none">
-        <b>4. Lắp 3 khe Tên lửa Tàu [X - C - V] (Hồi 3.0s • 150–300 Dmg):</b>
-        <div class="slot-box"><b>Khe [X]:</b><select id="nX"></select></div>
-        <div class="slot-box"><b>Khe [C]:</b><select id="nC"></select></div>
-        <div class="slot-box"><b>Khe [V]:</b><select id="nV"></select></div>
+        <b id="lblStep4Naval">4. Lắp 3 khe Tên lửa Tàu [X - C - V] (Hồi 3.0s • 150–300 Dmg):</b>
+        <div class="slot-box"><b class="slot-x-lbl">Khe [X]:</b><select id="nX"></select></div>
+        <div class="slot-box"><b class="slot-c-lbl">Khe [C]:</b><select id="nC"></select></div>
+        <div class="slot-box"><b class="slot-v-lbl">Khe [V]:</b><select id="nV"></select></div>
       </div>
 
       <div class="info" id="stats"></div>
-      <button class="run" id="runBtn">Chạy thử</button>
+      <button class="run" id="runBtn">Bắt đầu / Chạy thử</button>
       <button class="reset" id="resetBtn">Hồi máu &amp; Sửa nòng</button>
     </div>
 
@@ -160,7 +192,18 @@
           <div class="bar-bg"><div class="bar-en" id="enHpBar"></div></div>
         </div>
       </div>
+      <div id="endlessHudStrip" class="endless-hud-strip" style="display:none">
+        <span class="endless-pill"><span id="hudLblCoins">💰 Ngân sách</span>: <b id="tdCoinsVal">200 xu</b></span>
+        <span class="endless-pill"><span id="hudLblWave">🌊 Wave</span>: <b id="tdWaveVal">1</b></span>
+        <span class="endless-pill"><span id="hudLblPlaced">🛡️ Đã đặt</span>: <b id="tdCountVal">0/25</b></span>
+        <span class="endless-pill"><span id="hudLblKills">🚜 Đã hạ</span>: <b id="tdKillsVal">0</b></span>
+        <span class="endless-pill"><span id="hudLblBase">🏰 Căn cứ</span>: <b id="tdBaseVal">100/100 HP</b></span>
+      </div>
       <div class="cd-strip" id="cdStrip"></div>
+      <div id="achBanner" class="ach-banner ach-locked">
+        <span id="achStatusText">🏆 Thành tựu: LEGENDARY — Chưa mở khóa (Thắng 1 trận để nhận)</span>
+        <span id="achCountBadge">0/1</span>
+      </div>
       <div class="fire-bar" id="quickFire"></div>
       <div class="info" id="hud">Sẵn sàng lắp ráp 2.0 LEGEND - BY COKL006.</div>
     </div>
@@ -224,6 +267,40 @@ const UNITS = {
   ]
 };
 
+const ENDLESS_ROSTER = [
+  { id: 'td_is2', name: 'IS-2', kind: 'tank', cost: 20, dmg: 28, range: 135, cdSec: 1.05, color: '#facc15', unitRef: UNITS.tank[12] },
+  { id: 'td_is3', name: 'IS-3', kind: 'tank', cost: 20, dmg: 34, range: 142, cdSec: 1.00, color: '#fb923c', unitRef: UNITS.tank[13] },
+  { id: 'td_maus', name: 'Maus', kind: 'tank', cost: 20, dmg: 44, range: 155, cdSec: 1.25, color: '#f87171', unitRef: UNITS.tank[14] },
+  { id: 'td_mig17', name: 'MiG-17', kind: 'plane', cost: 30, dmg: 38, range: 175, cdSec: 0.80, color: '#38bdf8', unitRef: UNITS.plane[15] },
+  { id: 'td_mig21', name: 'MiG-21', kind: 'plane', cost: 30, dmg: 50, range: 192, cdSec: 0.70, color: '#a78bfa', unitRef: UNITS.plane[16] },
+  { id: 'td_yamato', name: 'Yamato', kind: 'naval', cost: 50, dmg: 88, range: 235, cdSec: 1.15, color: '#f472b6', unitRef: UNITS.naval[8] }
+];
+
+const FICTIONAL_TANKS = [
+  { name: 'Chrono Crawler MK-0', stunSec: 2.0, color: '#38bdf8', spd: 1.05, reward: 10 },
+  { name: 'Vortex Strider X9', stunSec: 2.5, color: '#a78bfa', spd: 0.95, reward: 12 },
+  { name: 'Aegis Walker Z-7', stunSec: 3.0, color: '#34d399', spd: 0.88, reward: 14 },
+  { name: 'Null Shredder V4', stunSec: 3.5, color: '#fbbf24', spd: 0.82, reward: 16 },
+  { name: 'Plasma Dreadnought Ω', stunSec: 4.5, color: '#f87171', spd: 0.72, reward: 22 }
+];
+
+const TD_WAYPOINTS = [
+  { x: 618, y: 125 },
+  { x: 475, y: 125 },
+  { x: 475, y: 245 },
+  { x: 255, y: 245 },
+  { x: 255, y: 145 },
+  { x: 102, y: 145 }
+];
+
+const TD_BUILD_SLOTS = [
+  { x: 545, y: 78 },  { x: 485, y: 78 },  { x: 425, y: 112 }, { x: 418, y: 178 }, { x: 535, y: 288 },
+  { x: 475, y: 294 }, { x: 410, y: 294 }, { x: 345, y: 294 }, { x: 285, y: 294 }, { x: 215, y: 294 },
+  { x: 155, y: 286 }, { x: 375, y: 192 }, { x: 325, y: 192 }, { x: 210, y: 192 }, { x: 155, y: 192 },
+  { x: 545, y: 178 }, { x: 335, y: 95 },  { x: 270, y: 95 },  { x: 205, y: 95 },  { x: 145, y: 95 },
+  { x: 96,  y: 95 },  { x: 96,  y: 198 }, { x: 155, y: 235 }, { x: 375, y: 235 }, { x: 545, y: 235 }
+];
+
 const ARMORS = {
   tank: [
     { name: 'Giáp thép RHA tiêu chuẩn', hp: 145, dr: 0.14, block: 0.12, accent: '#84cc16' },
@@ -283,10 +360,191 @@ const TERRAIN_MOUNDS = [
   { x: 465, y: 256, rx: 34, ry: 19 }
 ];
 
+const I18N = {
+  vi: {
+    langBtn: '🌐 Ngôn ngữ: VI',
+    spd1x: '⏩ Tốc độ: 1x',
+    spd2x: '⏩ Tốc độ: 2x',
+    autoOff: '🎯 Auto-fire: TẮT',
+    autoOn: '🎯 Auto-fire: BẬT',
+    sndOn: '🔊 Âm thanh: BẬT',
+    sndOff: '🔊 Âm thanh: TẮT',
+    battleMode: 'Chế độ chiến đấu:',
+    mNormal: 'Thường (400)',
+    mSim: 'Mô phỏng',
+    mTest: 'Thử nghiệm',
+    mHell: '🔥 Địa ngục (50000 HP)',
+    mEndless: '♾️ Vô tận (Thủ căn cứ 100 HP • 200 xu • Max 25)',
+    tdSetupTitle: '♾️ VÔ TẬN — CHỌN 6 KHÍ TÀI (TỐI ĐA 25 CON • BÁN HOÀN 50% XU):',
+    tdSetupSub: 'Đầu game: <b>200 xu</b> • Tăng: <b>20 xu</b> • Máy bay: <b>30 xu</b> • Tàu: <b>50 xu</b> • Tông căn cứ: <b>-20 HP</b> (100 HP).',
+    tdModePlace: '➕ Đặt khí tài',
+    tdModeSell: '💸 Bán khí tài (Hoàn 50%)',
+    tdSetupRules: '• <b>Mốc địch:</b> Thường <b>200–500 HP</b> • Boss wave <b>20,000–30,000 HP</b> • 25 wave: <b>100,000 HP</b> • 50 wave: <b>500,000 HP</b> • Wave 100: <b>1,000,000 HP</b>.<br>• Địch có thể gây hiệu ứng <b>Khựng 2–5 giây</b> tùy loại!',
+    hellSquadTitle: '🔥 Đội hình 3 khí tài (Tùy chỉnh riêng từng chiếc):',
+    preBalanced: '⚖️ Đội hình cân bằng',
+    preHeavy: '🚀 Hỏa lực mạnh',
+    simTankMove: '🚜 Lối đánh xe tăng (Mô phỏng):',
+    tmStand: 'Đứng yên xả đạn',
+    tmRoam: 'Di chuyển rồi xả đạn',
+    enemySetup: '🎯 Khí tài & Giáp chiếc đối diện:',
+    tank: 'Xe tăng',
+    plane: 'Máy bay',
+    naval: 'Tàu (Chiến/Ngầm)',
+    navalShort: 'Tàu',
+    step1: '1. Loại khí tài của bạn:',
+    step2: '2. Chọn khí tài:',
+    step3: '3. Chọn Giáp / Vỏ bảo vệ (HP • Giảm dmg • Đánh chặn):',
+    step4Land: '4. Súng máy [Phím E] (Bắn loạt • Dmg 10–20 • Không hồi • Không nổ):',
+    step5Tank: '5. Nòng pháo chính [Phím Q] (Hồi 1.3–1.9s):',
+    step6Tank: '6. Loại đạn (Dmg <=50 • Crit 100–200 • Khắc chế giáp):',
+    step5Plane: '5. Lắp 3 khe vũ khí máy bay [X - C - V] (Hồi 3.0s):',
+    step4Naval: '4. Lắp 3 khe Tên lửa Tàu [X - C - V] (Hồi 3.0s • 150–300 Dmg):',
+    slotX: 'Khe [X]:',
+    slotC: 'Khe [C]:',
+    slotV: 'Khe [V]:',
+    runBtn: 'Bắt đầu / Chạy thử',
+    resetBtn: 'Hồi máu & Sửa nòng',
+    myHp: 'Máu của bạn',
+    enemyTankHeavy: 'Tăng hạng nặng đối diện',
+    baseLabel: 'Căn cứ của bạn',
+    hellBossLabel: 'Boss Địa Ngục',
+    hudCoins: '💰 Ngân sách',
+    hudWave: '🌊 Wave',
+    hudPlaced: '🛡️ Đã đặt',
+    hudKills: '🚜 Đã hạ',
+    hudBase: '🏰 Căn cứ',
+    readyMsg: 'Sẵn sàng lắp ráp 2.0 LEGEND - BY COKL006.',
+    achLocked: '🏆 Thành tựu: LEGENDARY — Chưa mở khóa (Thắng 1 trận để nhận)',
+    achUnlocked: '🏆 Thành tựu đã mở: LEGENDARY — Danh hiệu huyền thoại!',
+    achBadgeTag: '👑 Thành tựu mở khóa: LEGENDARY',
+    winTitle: 'CHIẾN THẮNG!',
+    winNote: 'Khí tài đối phương đã bị hạ gục.',
+    hellWinTitle: 'HẠ GỤC BOSS ĐỊA NGỤC (50000 HP)!',
+    hellWinNote: 'Đội hình 3 khí tài của bạn đã san phẳng trụ Boss Địa Ngục.',
+    td100WinTitle: 'CHINH PHỤC WAVE 100 (1,000,000 HP)!',
+    td100WinNote: 'Bạn đã thủ vững căn cứ 100 HP và hạ gục Omega Leviathan Core!',
+    loseTitle: 'THẤT BẠI!',
+    loseNote: 'Khí tài của bạn đã bị phá hủy.',
+    hellLoseTitle: 'TOÀN ĐỘI BỊ HẠ!',
+    hellLoseNote: 'Cả 3 khí tài đã thất thủ trước Boss Địa Ngục 50000 HP.',
+    tdLoseTitle: 'CĂN CỨ ĐÃ THẤT THỦ!',
+    replayPrompt: 'Bấm "Bắt đầu / Chạy thử" để chơi lại.'
+  },
+  en: {
+    langBtn: '🌐 Language: EN',
+    spd1x: '⏩ Speed: 1x',
+    spd2x: '⏩ Speed: 2x',
+    autoOff: '🎯 Auto-fire: OFF',
+    autoOn: '🎯 Auto-fire: ON',
+    sndOn: '🔊 Sound: ON',
+    sndOff: '🔊 Sound: OFF',
+    battleMode: 'Combat Mode:',
+    mNormal: 'Standard (400)',
+    mSim: 'Simulation',
+    mTest: 'Sandbox Test',
+    mHell: '🔥 Hell (50000 HP)',
+    mEndless: '♾️ Endless (100 HP Base • 200 Coins • Max 25)',
+    tdSetupTitle: '♾️ ENDLESS — PICK 6 UNITS (MAX 25 • SELL FOR 50% COINS):',
+    tdSetupSub: 'Start: <b>200 coins</b> • Tank: <b>20 coins</b> • Plane: <b>30 coins</b> • Naval: <b>50 coins</b> • Base hit: <b>-20 HP</b> (100 HP).',
+    tdModePlace: '➕ Place Unit',
+    tdModeSell: '💸 Sell Unit (50% Refund)',
+    tdSetupRules: '• <b>Enemy HP:</b> Normal <b>200–500 HP</b> • Wave Boss <b>20,000–30,000 HP</b> • W25: <b>100,000 HP</b> • W50: <b>500,000 HP</b> • W100: <b>1,000,000 HP</b>.<br>• Enemies can inflict <b>2–5s Stun</b> depending on unit!',
+    hellSquadTitle: '🔥 3-Unit Squad (Customize Each Slot):',
+    preBalanced: '⚖️ Balanced Squad',
+    preHeavy: '🚀 Heavy Firepower',
+    simTankMove: '🚜 Tank Movement (Simulation):',
+    tmStand: 'Hold & Fire',
+    tmRoam: 'Roam & Fire',
+    enemySetup: '🎯 Opposing Unit & Armor:',
+    tank: 'Tank',
+    plane: 'Aircraft',
+    naval: 'Naval (Surface/Sub)',
+    navalShort: 'Naval',
+    step1: '1. Your Unit Class:',
+    step2: '2. Select Unit:',
+    step3: '3. Select Armor / Hull (HP • Damage Reduction • Block):',
+    step4Land: '4. Machine Gun [Key E] (Burst • 10–20 Dmg • No CD • No Jam):',
+    step5Tank: '5. Main Cannon [Key Q] (1.3–1.9s CD):',
+    step6Tank: '6. Ammo Type (Dmg <=50 • Crit 100–200 • Armor Matchup):',
+    step5Plane: '5. Aircraft 3 Weapon Slots [X - C - V] (3.0s CD):',
+    step4Naval: '4. Naval 3 Missile Slots [X - C - V] (3.0s CD • 150–300 Dmg):',
+    slotX: 'Slot [X]:',
+    slotC: 'Slot [C]:',
+    slotV: 'Slot [V]:',
+    runBtn: 'Start / Run Test',
+    resetBtn: 'Repair & Heal',
+    myHp: 'Your HP',
+    enemyTankHeavy: 'Opposing Heavy Tank',
+    baseLabel: 'Your Base',
+    hellBossLabel: 'Hell Boss',
+    hudCoins: '💰 Coins',
+    hudWave: '🌊 Wave',
+    hudPlaced: '🛡️ Placed',
+    hudKills: '🚜 Kills',
+    hudBase: '🏰 Base',
+    readyMsg: 'Ready to assemble 2.0 LEGEND - BY COKL006.',
+    achLocked: '🏆 Achievement: LEGENDARY — Locked (Win 1 match to unlock)',
+    achUnlocked: '🏆 Unlocked: LEGENDARY — Mythic Victory Title!',
+    achBadgeTag: '👑 Achievement Unlocked: LEGENDARY',
+    winTitle: 'VICTORY!',
+    winNote: 'Opposing unit has been destroyed.',
+    hellWinTitle: 'HELL BOSS DEFEATED (50000 HP)!',
+    hellWinNote: 'Your 3-unit squad wiped out the Hell Boss.',
+    td100WinTitle: 'WAVE 100 CONQUERED (1,000,000 HP)!',
+    td100WinNote: 'You defended the 100 HP base and defeated Omega Leviathan Core!',
+    loseTitle: 'DEFEAT!',
+    loseNote: 'Your unit has been destroyed.',
+    hellLoseTitle: 'SQUAD WIPED OUT!',
+    hellLoseNote: 'All 3 units fell against the 50000 HP Hell Boss.',
+    tdLoseTitle: 'BASE DESTROYED!',
+    replayPrompt: 'Click "Start / Run Test" to play again.'
+  }
+};
+
+let lang = 'vi';
+let hasLegendaryAchievement = false;
+try {
+  hasLegendaryAchievement = localStorage.getItem('xkt_ach_legendary') === '1';
+} catch (e) {}
+
+function t(key){
+  return (I18N[lang] && I18N[lang][key]) || I18N.vi[key] || key;
+}
+
+function renderAchievementBanner(){
+  const banner = document.getElementById('achBanner');
+  const textEl = document.getElementById('achStatusText');
+  const badgeEl = document.getElementById('achCountBadge');
+  if (!banner || !textEl || !badgeEl) return;
+  if (hasLegendaryAchievement) {
+    banner.classList.remove('ach-locked');
+    textEl.textContent = t('achUnlocked');
+    badgeEl.textContent = '1/1 • LEGENDARY';
+  } else {
+    banner.classList.add('ach-locked');
+    textEl.textContent = t('achLocked');
+    badgeEl.textContent = '0/1';
+  }
+}
+
+function unlockLegendaryAchievement(){
+  if (!hasLegendaryAchievement) {
+    hasLegendaryAchievement = true;
+    try {
+      localStorage.setItem('xkt_ach_legendary', '1');
+    } catch (e) {}
+    addPopup(360, 44, '🏆 LEGENDARY!', '#fde047');
+  }
+  renderAchievementBanner();
+}
+
 const FPS = 60;
 const BOSS_MAX_HP = 50000;
 const BOSS_PHASE2_HP = 25000;
 const BOSS_PHASE3_HP = 10000;
+const TD_BASE_MAX_HP = 100;
+const TD_BREACH_DMG = 20;
+const TD_MAX_TOWERS = 25;
 
 let soundEnabled = true;
 let speedMult = 1;
@@ -355,6 +613,19 @@ let hull = 'tank', unitIdx = 0, armorIdx = 2, mgIdx = 1, cannonIdx = 2, ammoIdx 
 let eHull = 'tank', eUnitIdx = 0, eArmorIdx = 2;
 let pSlots = [0, 1, 2], nSlots = [0, 1, 3];
 
+let tdSelectedRosterIdx = 0;
+let tdToolMode = 'place';
+let tdCoins = 200;
+let tdBaseHp = TD_BASE_MAX_HP;
+let tdWave = 1;
+let tdKills = 0;
+let tdSpawnRemaining = 5;
+let tdSpawnTimer = 35;
+let tdPlacedTowers = [];
+let tdEnemies = [];
+let tdProjectiles = [];
+let hoveredTdSlot = -1;
+
 let hellSquadCfg = [
   { hull: 'plane', unitIdx: 0, armorIdx: 2, wepIdx: 1, x: 90, y: 75, dir: 1, hp: 170, maxHp: 170, cdMain: 0, dmgDealt: 0 },
   { hull: 'tank',  unitIdx: 0, armorIdx: 2, wepIdx: 2, x: 110, y: 235, dir: 1, hp: 220, maxHp: 220, cdMain: 0, dmgDealt: 0 },
@@ -373,13 +644,13 @@ let bossAttackCycle = 0;
 let running = false, heat = 0, jamTimer = 0;
 let cdCannon = 0, cdSlots = [0, 0, 0], cdSkill = 0, activeSkillTimer = 0, skillType = '';
 let enCdCannon = 0, enCdHeavy = 0, enRoamDir = -1, myRoamDir = 1;
-let shakeTimer = 0, burstQueue = [], shockwaves = [], rainDrops = [];
+let shakeTimer = 0, burstQueue = [], shockwaves = [];
 let matchSummary = null;
 const keysHeld = {};
 
 let myX = 95, myY = 235, myHp = 220, myMaxHp = 220;
-let enX = 560, enY = 235, enMaxHp = 400, enHp = 400, enCd = 0;
-let shots = [], particles = [], popups = [], hudMsg = 'Sẵn sàng lắp ráp 2.0 LEGEND - BY COKL006.';
+let enX = 560, enY = 235, enMaxHp = 400, enHp = 400;
+let shots = [], particles = [], popups = [], hudMsg = t('readyMsg');
 
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 const unitSel = document.getElementById('unitSel'), armorSel = document.getElementById('armorSel');
@@ -387,6 +658,67 @@ const enemyUnitSel = document.getElementById('enemyUnitSel'), enemyArmorSel = do
 const mgSel = document.getElementById('mgSel'), cannonSel = document.getElementById('cannonSel'), ammoSel = document.getElementById('ammoSel');
 const pX = document.getElementById('pX'), pC = document.getElementById('pC'), pV = document.getElementById('pV');
 const nX = document.getElementById('nX'), nC = document.getElementById('nC'), nV = document.getElementById('nV');
+
+function applyStaticLabels(){
+  document.getElementById('langBtn').textContent = t('langBtn');
+  document.getElementById('spdBtn').textContent = speedMult === 2 ? t('spd2x') : t('spd1x');
+  document.getElementById('autoBtn').textContent = autoFireTest ? t('autoOn') : t('autoOff');
+  document.getElementById('sndBtn').textContent = soundEnabled ? t('sndOn') : t('sndOff');
+
+  document.getElementById('lblBattleMode').textContent = t('battleMode');
+  document.getElementById('mNormal').textContent = t('mNormal');
+  document.getElementById('mSim').textContent = t('mSim');
+  document.getElementById('mTest').textContent = t('mTest');
+  document.getElementById('mHell').textContent = t('mHell');
+  document.getElementById('mEndless').textContent = t('mEndless');
+
+  document.getElementById('tdSetupTitle').textContent = t('tdSetupTitle');
+  document.getElementById('tdSetupSub').innerHTML = t('tdSetupSub');
+  document.getElementById('tdModePlace').textContent = t('tdModePlace');
+  document.getElementById('tdModeSell').textContent = t('tdModeSell');
+  document.getElementById('tdSetupRules').innerHTML = t('tdSetupRules');
+
+  document.getElementById('hellSquadTitle').textContent = t('hellSquadTitle');
+  document.getElementById('preBalanced').textContent = t('preBalanced');
+  document.getElementById('preHeavy').textContent = t('preHeavy');
+
+  document.getElementById('lblSimTankMove').textContent = t('simTankMove');
+  document.getElementById('tmStand').textContent = t('tmStand');
+  document.getElementById('tmRoam').textContent = t('tmRoam');
+
+  document.getElementById('lblEnemySetup').textContent = t('enemySetup');
+  document.getElementById('eTank').textContent = t('tank');
+  document.getElementById('ePlane').textContent = t('plane');
+  document.getElementById('eNaval').textContent = t('navalShort');
+
+  document.getElementById('lblStep1').textContent = t('step1');
+  document.getElementById('bTank').textContent = t('tank');
+  document.getElementById('bPlane').textContent = t('plane');
+  document.getElementById('bNaval').textContent = t('naval');
+
+  document.getElementById('lblStep2').textContent = t('step2');
+  document.getElementById('lblStep3').textContent = t('step3');
+  document.getElementById('lblStep4Land').textContent = t('step4Land');
+  document.getElementById('lblStep5Tank').textContent = t('step5Tank');
+  document.getElementById('lblStep6Tank').textContent = t('step6Tank');
+  document.getElementById('lblStep5Plane').textContent = t('step5Plane');
+  document.getElementById('lblStep4Naval').textContent = t('step4Naval');
+
+  document.querySelectorAll('.slot-x-lbl').forEach(el => el.textContent = t('slotX'));
+  document.querySelectorAll('.slot-c-lbl').forEach(el => el.textContent = t('slotC'));
+  document.querySelectorAll('.slot-v-lbl').forEach(el => el.textContent = t('slotV'));
+
+  document.getElementById('runBtn').textContent = t('runBtn');
+  document.getElementById('resetBtn').textContent = t('resetBtn');
+
+  document.getElementById('hudLblCoins').textContent = t('hudCoins');
+  document.getElementById('hudLblWave').textContent = t('hudWave');
+  document.getElementById('hudLblPlaced').textContent = t('hudPlaced');
+  document.getElementById('hudLblKills').textContent = t('hudKills');
+  document.getElementById('hudLblBase').textContent = t('hudBase');
+
+  renderAchievementBanner();
+}
 
 function getBossPhase(){
   if (bossHp <= BOSS_PHASE3_HP) return 3;
@@ -476,13 +808,19 @@ function defaultYForMode(mode){
 }
 
 function getEnemyName(){
-  if (battleMode === 'hell') return 'Trụ Boss Địa Ngục (50000 HP)';
-  if (battleMode === 'normal') return 'Tăng hạng nặng đối diện';
+  if (battleMode === 'endless') return t('baseLabel');
+  if (battleMode === 'hell') return t('hellBossLabel');
+  if (battleMode === 'normal') return t('enemyTankHeavy');
   return getEnemyUnit().name.split(' (')[0];
 }
 
 function getSkillLabel(){
   const m = getUnit().mode;
+  if (lang === 'en') {
+    if (m === 'land') return '🛡️ ERA Armor [R] (10s)';
+    if (m === 'air') return '✨ Flare decoy [R] (10s)';
+    return '🌊 Evasion / Defense [R] (10s)';
+  }
   if (m === 'land') return '🛡️ Giáp phản ứng [R] (10s)';
   if (m === 'air') return '✨ Mồi bẫy nhiệt [R] (10s)';
   return '🌊 Né / Phòng thủ [R] (10s)';
@@ -490,13 +828,181 @@ function getSkillLabel(){
 
 function finishMatch(won, title, note){
   if (matchSummary) return;
-  const dmgDealt = battleMode === 'hell'
-    ? Math.max(0, BOSS_MAX_HP - bossHp)
-    : Math.max(0, enMaxHp - enHp);
+  const dmgDealt = battleMode === 'endless'
+    ? tdKills
+    : (battleMode === 'hell' ? Math.max(0, BOSS_MAX_HP - bossHp) : Math.max(0, enMaxHp - enHp));
   const perUnit = battleMode === 'hell'
     ? hellSquadCfg.map((s, idx) => `#${idx + 1} ${UNITS[s.hull][s.unitIdx].name.split(' (')[0]}: ${s.dmgDealt} dmg`)
     : [];
-  matchSummary = { won, title, dmgDealt, perUnit, note };
+  const achievementUnlocked = Boolean(won);
+  if (achievementUnlocked) {
+    unlockLegendaryAchievement();
+  }
+  matchSummary = {
+    won,
+    achievementUnlocked,
+    title,
+    dmgDealt,
+    isEndless: battleMode === 'endless',
+    perUnit,
+    note
+  };
+}
+
+function setTdToolMode(mode){
+  tdToolMode = mode;
+  document.getElementById('tdModePlace').classList.toggle('active', mode === 'place');
+  document.getElementById('tdModeSell').classList.toggle('sell-active', mode === 'sell');
+  if (lang === 'en') {
+    hudMsg = mode === 'sell'
+      ? 'SELL mode: Click a placed unit to refund 50% coins.'
+      : `PLACE mode (${tdPlacedTowers.length}/${TD_MAX_TOWERS}): Pick a unit and click a roadside node.`;
+  } else {
+    hudMsg = mode === 'sell'
+      ? 'Chế độ BÁN KHÍ TÀI: Bấm vào khí tài đã đặt để thu hồi và nhận lại 50% xu.'
+      : `Chế độ ĐẶT KHÍ TÀI (${tdPlacedTowers.length}/${TD_MAX_TOWERS}): Chọn khí tài rồi bấm vào điểm mép đường.`;
+  }
+}
+
+function renderEndlessPicker(){
+  const picker = document.getElementById('tdUnitPicker');
+  if (!picker) return;
+  const unitWord = lang === 'en' ? 'coins' : 'xu';
+  picker.innerHTML = ENDLESS_ROSTER.map((item, idx) => {
+    const typeTag = item.kind === 'tank'
+      ? (lang === 'en' ? '🚜 Tank' : '🚜 Tăng')
+      : (item.kind === 'plane' ? (lang === 'en' ? '✈️ Plane' : '✈️ Máy bay') : (lang === 'en' ? '🚢 Naval' : '🚢 Tàu'));
+    const selCls = idx === tdSelectedRosterIdx ? 'td-unit-btn td-selected' : 'td-unit-btn';
+    return `
+      <button type="button" class="${selCls}" onclick="selectEndlessUnit(${idx})">
+        <div>${item.name} • <span style="color:#fde047">${item.cost} ${unitWord}</span></div>
+        <div style="font-size:10px;color:#94a3b8">${typeTag} • Dmg ${item.dmg}</div>
+      </button>
+    `;
+  }).join('');
+}
+
+function selectEndlessUnit(idx){
+  tdSelectedRosterIdx = idx;
+  setTdToolMode('place');
+  renderEndlessPicker();
+  const chosen = ENDLESS_ROSTER[idx];
+  hudMsg = lang === 'en'
+    ? `Selected ${chosen.name} (${chosen.cost} coins) — click a node to place (max ${TD_MAX_TOWERS}).`
+    : `Đang chọn ${chosen.name} (${chosen.cost} xu) — bấm điểm mép đường để đặt (tối đa ${TD_MAX_TOWERS}).`;
+}
+
+function getWavePlan(wave){
+  if (wave === 100) {
+    return {
+      isBossWave: true,
+      count: 1,
+      bossName: 'OMEGA LEVIATHAN CORE [W100]',
+      bossHp: 1000000,
+      bossStunSec: 5.0,
+      bossColor: '#ff2e63'
+    };
+  }
+  if (wave % 50 === 0) {
+    return {
+      isBossWave: true,
+      count: 1,
+      bossName: `COLOSSUS APEX W${wave}`,
+      bossHp: 500000,
+      bossStunSec: 4.5,
+      bossColor: '#e879f9'
+    };
+  }
+  if (wave % 25 === 0) {
+    return {
+      isBossWave: true,
+      count: 1,
+      bossName: `TITAN OVERLORD W${wave}`,
+      bossHp: 100000,
+      bossStunSec: 4.0,
+      bossColor: '#f59e0b'
+    };
+  }
+  const bossHp = 20000 + ((wave * 1379) % 10001);
+  const stunSec = Number((2.0 + ((wave * 7) % 21) / 10).toFixed(1));
+  return {
+    isBossWave: false,
+    count: Math.min(18, 4 + Math.floor(wave * 0.6)),
+    bossName: `VOID WARDEN W${wave}`,
+    bossHp,
+    bossStunSec: stunSec,
+    bossColor: '#f87171'
+  };
+}
+
+function createEndlessEnemy(wave, forceBoss = false){
+  const plan = getWavePlan(wave);
+  const startPt = TD_WAYPOINTS[0];
+  if (forceBoss) {
+    return {
+      name: plan.bossName,
+      isBoss: true,
+      hp: plan.bossHp,
+      maxHp: plan.bossHp,
+      spd: wave === 100 ? 0.34 : (wave % 50 === 0 ? 0.40 : (wave % 25 === 0 ? 0.48 : 0.56)),
+      baseSpd: wave === 100 ? 0.34 : (wave % 50 === 0 ? 0.40 : (wave % 25 === 0 ? 0.48 : 0.56)),
+      reward: wave === 100 ? 500 : (wave % 50 === 0 ? 250 : (wave % 25 === 0 ? 120 : 60)),
+      stunSec: plan.bossStunSec,
+      stunTimer: 0,
+      pathPos: 0,
+      x: startPt.x,
+      y: startPt.y,
+      color: plan.bossColor
+    };
+  }
+  const tpl = FICTIONAL_TANKS[(wave + tdSpawnRemaining) % FICTIONAL_TANKS.length];
+  const hp = 200 + ((wave * 47 + tdSpawnRemaining * 31) % 301);
+  return {
+    name: tpl.name,
+    isBoss: false,
+    hp,
+    maxHp: hp,
+    spd: tpl.spd,
+    baseSpd: tpl.spd,
+    reward: tpl.reward,
+    stunSec: tpl.stunSec,
+    stunTimer: 0,
+    pathPos: 0,
+    x: startPt.x,
+    y: startPt.y,
+    color: tpl.color
+  };
+}
+
+function updateEndlessHud(){
+  const unitWord = lang === 'en' ? 'coins' : 'xu';
+  const cEl = document.getElementById('tdCoinsVal');
+  const wEl = document.getElementById('tdWaveVal');
+  const nEl = document.getElementById('tdCountVal');
+  const kEl = document.getElementById('tdKillsVal');
+  const bEl = document.getElementById('tdBaseVal');
+  if (cEl) cEl.textContent = `${tdCoins} ${unitWord}`;
+  if (wEl) wEl.textContent = `${tdWave}`;
+  if (nEl) nEl.textContent = `${tdPlacedTowers.length}/${TD_MAX_TOWERS}`;
+  if (kEl) kEl.textContent = `${tdKills}`;
+  if (bEl) bEl.textContent = `${Math.max(0, tdBaseHp)}/${TD_BASE_MAX_HP} HP`;
+}
+
+function resetEndlessState(){
+  tdCoins = 200;
+  tdBaseHp = TD_BASE_MAX_HP;
+  tdWave = 1;
+  tdKills = 0;
+  tdToolMode = 'place';
+  tdPlacedTowers = [];
+  tdEnemies = [];
+  tdProjectiles = [];
+  const plan = getWavePlan(1);
+  tdSpawnRemaining = plan.count;
+  tdSpawnTimer = 25;
+  renderEndlessPicker();
+  setTdToolMode('place');
+  updateEndlessHud();
 }
 
 function applyHellPreset(type){
@@ -504,22 +1010,22 @@ function applyHellPreset(type){
     hellSquadCfg[0] = { ...hellSquadCfg[0], hull: 'plane', unitIdx: 0, armorIdx: 2, wepIdx: 1, dmgDealt: 0 };
     hellSquadCfg[1] = { ...hellSquadCfg[1], hull: 'tank',  unitIdx: 1, armorIdx: 3, wepIdx: 3, dmgDealt: 0 };
     hellSquadCfg[2] = { ...hellSquadCfg[2], hull: 'naval', unitIdx: 0, armorIdx: 2, wepIdx: 2, dmgDealt: 0 };
-    hudMsg = 'Đã nạp Preset: Đội hình cân bằng.';
+    hudMsg = lang === 'en' ? 'Loaded Preset: Balanced Squad.' : 'Đã nạp Preset: Đội hình cân bằng.';
   } else if (type === 'heavy') {
     hellSquadCfg[0] = { ...hellSquadCfg[0], hull: 'plane', unitIdx: 1, armorIdx: 1, wepIdx: 2, dmgDealt: 0 };
     hellSquadCfg[1] = { ...hellSquadCfg[1], hull: 'tank',  unitIdx: 1, armorIdx: 2, wepIdx: 3, dmgDealt: 0 };
     hellSquadCfg[2] = { ...hellSquadCfg[2], hull: 'naval', unitIdx: 1, armorIdx: 2, wepIdx: 3, dmgDealt: 0 };
-    hudMsg = 'Đã nạp Preset: Hỏa lực mạnh.';
+    hudMsg = lang === 'en' ? 'Loaded Preset: Heavy Firepower.' : 'Đã nạp Preset: Hỏa lực mạnh.';
   } else if (type === 'new_modern') {
     hellSquadCfg[0] = { ...hellSquadCfg[0], hull: 'plane', unitIdx: 3, armorIdx: 2, wepIdx: 1, dmgDealt: 0 };
     hellSquadCfg[1] = { ...hellSquadCfg[1], hull: 'tank',  unitIdx: 3, armorIdx: 3, wepIdx: 3, dmgDealt: 0 };
     hellSquadCfg[2] = { ...hellSquadCfg[2], hull: 'naval', unitIdx: 3, armorIdx: 2, wepIdx: 2, dmgDealt: 0 };
-    hudMsg = 'Đã nạp Preset: M1A2 • F-22 • USS Zumwalt.';
+    hudMsg = 'Loaded Preset: M1A2 • F-22 • USS Zumwalt.';
   } else if (type === 'ww2_cw') {
     hellSquadCfg[0] = { ...hellSquadCfg[0], hull: 'plane', unitIdx: 13, armorIdx: 1, wepIdx: 1, dmgDealt: 0 };
     hellSquadCfg[1] = { ...hellSquadCfg[1], hull: 'tank',  unitIdx: 9,  armorIdx: 2, wepIdx: 2, dmgDealt: 0 };
     hellSquadCfg[2] = { ...hellSquadCfg[2], hull: 'naval', unitIdx: 6,  armorIdx: 3, wepIdx: 3, dmgDealt: 0 };
-    hudMsg = 'Đã nạp Preset: Tiger I • F-14 • USS Iowa.';
+    hudMsg = 'Loaded Preset: Tiger I • F-14 • USS Iowa.';
   }
   syncHellHpAndPos();
   renderHellConfigUI();
@@ -528,6 +1034,8 @@ function applyHellPreset(type){
 
 function renderHellConfigUI(){
   const container = document.getElementById('hellSlotsContainer');
+  const slotPrefix = lang === 'en' ? 'Unit' : 'Khí tài';
+  const drTag = lang === 'en' ? 'DR' : 'Giảm';
   container.innerHTML = hellSquadCfg.map((slot, idx) => {
     const uOpts = Object.keys(UNITS).flatMap(h =>
       UNITS[h].map((u, ui) => {
@@ -537,7 +1045,7 @@ function renderHellConfigUI(){
       })
     ).join('');
     const aOpts = ARMORS[slot.hull].map((a, ai) =>
-      `<option value="${ai}" ${ai===slot.armorIdx?'selected':''}>${a.name} (${a.hp}HP | Giảm ${Math.round(a.dr*100)}%)</option>`
+      `<option value="${ai}" ${ai===slot.armorIdx?'selected':''}>${a.name} (${a.hp}HP | ${drTag} ${Math.round(a.dr*100)}%)</option>`
     ).join('');
 
     let wOpts = '';
@@ -551,7 +1059,7 @@ function renderHellConfigUI(){
 
     return `
       <div class="hell-card">
-        <b>Khí tài #${idx + 1}:</b>
+        <b>${slotPrefix} #${idx + 1}:</b>
         <select onchange="onHellUnitChange(${idx}, this.value)">${uOpts}</select>
         <select onchange="onHellArmorChange(${idx}, this.value)">${aOpts}</select>
         <select style="margin-bottom:0" onchange="onHellWepChange(${idx}, this.value)">${wOpts}</select>
@@ -596,12 +1104,17 @@ function syncHellHpAndPos(){
 }
 
 function populateUI(){
+  const drTag = lang === 'en' ? 'DR' : 'Giảm';
+  const blkTag = lang === 'en' ? 'Blk' : 'Chặn';
+  const cdTag = lang === 'en' ? 'CD' : 'Hồi';
+  const jamTag = lang === 'en' ? 'Jam' : 'Nổ';
+
   unitSel.innerHTML = UNITS[hull].map((u,i)=>
     `<option value="${i}" ${i===unitIdx?'selected':''}>${u.name}</option>`
   ).join('');
 
   armorSel.innerHTML = ARMORS[hull].map((a,i)=>
-    `<option value="${i}" ${i===armorIdx?'selected':''}>${a.name} (${a.hp}HP | Giảm ${Math.round(a.dr*100)}% | Chặn ${Math.round(a.block*100)}%)</option>`
+    `<option value="${i}" ${i===armorIdx?'selected':''}>${a.name} (${a.hp}HP | ${drTag} ${Math.round(a.dr*100)}% | ${blkTag} ${Math.round(a.block*100)}%)</option>`
   ).join('');
 
   enemyUnitSel.innerHTML = UNITS[eHull].map((u,i)=>
@@ -609,15 +1122,15 @@ function populateUI(){
   ).join('');
 
   enemyArmorSel.innerHTML = ARMORS[eHull].map((a,i)=>
-    `<option value="${i}" ${i===eArmorIdx?'selected':''}>${a.name} (${a.hp}HP | Giảm ${Math.round(a.dr*100)}% | Chặn ${Math.round(a.block*100)}%)</option>`
+    `<option value="${i}" ${i===eArmorIdx?'selected':''}>${a.name} (${a.hp}HP | ${drTag} ${Math.round(a.dr*100)}% | ${blkTag} ${Math.round(a.block*100)}%)</option>`
   ).join('');
 
   mgSel.innerHTML = MACHINE_GUNS.map((m,i)=>
-    `<option value="${i}" ${i===mgIdx?'selected':''}>${m.name} • Bắn loạt</option>`
+    `<option value="${i}" ${i===mgIdx?'selected':''}>${m.name}</option>`
   ).join('');
 
   cannonSel.innerHTML = CANNONS.map((c,i)=>
-    `<option value="${i}" ${i===cannonIdx?'selected':''}>${c.name} (Dmg ${c.baseDmg} | Hồi ${c.cdSec}s | Nổ ${Math.round(c.burstRisk*100)}%)</option>`
+    `<option value="${i}" ${i===cannonIdx?'selected':''}>${c.name} (Dmg ${c.baseDmg} | ${cdTag} ${c.cdSec}s | ${jamTag} ${Math.round(c.burstRisk*100)}%)</option>`
   ).join('');
 
   ammoSel.innerHTML = AMMOS.map((a,i)=>
@@ -625,1695 +1138,1532 @@ function populateUI(){
   ).join('');
 
   [pX, pC, pV].forEach((sel, idx) => {
-    sel.innerHTML = PLANE_WEAPONS.map((w,i)=>`<option value="${i}" ${i===pSlots[idx]?'selected':''}>${w.name}</option>`).join('');
+    sel.innerHTML = PLANE_WEAPONS.map((w,i)=>
+      `<option value="${i}" ${i===pSlots[idx]?'selected':''}>${w.name}</option>`
+    ).join('');
   });
 
   [nX, nC, nV].forEach((sel, idx) => {
-    sel.innerHTML = NAVAL_MISSILES.map((m,i)=>`<option value="${i}" ${i===nSlots[idx]?'selected':''}>${m.name}</option>`).join('');
+    sel.innerHTML = NAVAL_MISSILES.map((m,i)=>
+      `<option value="${i}" ${i===nSlots[idx]?'selected':''}>${m.name}</option>`
+    ).join('');
   });
 
-  const isHell = battleMode === 'hell';
-  document.getElementById('hellSquadSetup').style.display = isHell ? 'block' : 'none';
-  document.getElementById('singleBuildBox').style.display = isHell ? 'none' : 'block';
+  syncSlotsAndStats();
+}
+
+function syncSlotsAndStats(){
+  pSlots = [Number(pX.value), Number(pC.value), Number(pV.value)];
+  nSlots = [Number(nX.value), Number(nC.value), Number(nV.value)];
+  const u = getUnit(), ar = getArmor(), ts = getTankShotSpec();
+
+  const isNaval = hull === 'naval';
+  const isPlane = hull === 'plane';
+  document.getElementById('singleBuildBox').style.display = battleMode === 'endless' ? 'none' : 'block';
+  document.getElementById('landAirArea').style.display = (battleMode === 'endless' || isNaval) ? 'none' : 'block';
+  document.getElementById('navalArea').style.display = (battleMode === 'endless' || !isNaval) ? 'none' : 'block';
+  document.getElementById('tankOnlyCannon').style.display = (!isNaval && !isPlane) ? 'block' : 'none';
+  document.getElementById('planeOnlySlots').style.display = (!isNaval && isPlane) ? 'block' : 'none';
   document.getElementById('enemySetup').style.display = (battleMode === 'sim' || battleMode === 'test') ? 'block' : 'none';
-  document.getElementById('simTankMoveBox').style.display = (battleMode === 'sim' && (hull === 'tank' || eHull === 'tank')) ? 'block' : 'none';
-  document.getElementById('landAirArea').style.display = (!isHell && hull !== 'naval') ? 'block' : 'none';
-  document.getElementById('tankOnlyCannon').style.display = (!isHell && hull === 'tank') ? 'block' : 'none';
-  document.getElementById('planeOnlySlots').style.display = (!isHell && hull === 'plane') ? 'block' : 'none';
-  document.getElementById('navalArea').style.display = (!isHell && hull === 'naval') ? 'block' : 'none';
+  document.getElementById('simTankMoveBox').style.display = (battleMode === 'sim' && hull === 'tank') ? 'block' : 'none';
+  document.getElementById('hellSquadSetup').style.display = battleMode === 'hell' ? 'block' : 'none';
+  document.getElementById('endlessSetup').style.display = battleMode === 'endless' ? 'block' : 'none';
+  document.getElementById('endlessHudStrip').style.display = battleMode === 'endless' ? 'flex' : 'none';
 
-  if (isHell) renderHellConfigUI();
-
-  const qf = document.getElementById('quickFire');
-  if (isHell) {
-    qf.innerHTML = `<span style="font-size:12px;color:#fca5a5">🔥 LEGEND Địa ngục: Boss <b>50000 HP</b> • Phase 2 (&lt;=25000) • <b>Phase 3 (&lt;=10000 dồn dập)</b>!</span>`;
-  } else if (hull === 'tank') {
-    qf.innerHTML = `
-      <button class="fire-btn" id="btnQ" onclick="fireTank()">🔫 Pháo [Q] (${CANNONS[cannonIdx].cdSec}s)</button>
-      <button class="mg-btn" id="btnE" onclick="fireMG()">🔥 Súng máy [E] (Loạt 2)</button>
-      <button class="skill-btn" id="btnR" onclick="activateSkill()">${getSkillLabel()}</button>
-    `;
-  } else if (hull === 'plane') {
-    qf.innerHTML = `
-      <button class="mg-btn" id="btnE" onclick="fireMG()">🔥 Súng máy [E] (Loạt 2)</button>
-      <button class="fire-btn" id="btnX" onclick="firePlaneSlot(0)">[X] ${PLANE_WEAPONS[pSlots[0]].name.split(' (')[0]} (3s)</button>
-      <button class="fire-btn" id="btnC" onclick="firePlaneSlot(1)">[C] ${PLANE_WEAPONS[pSlots[1]].name.split(' (')[0]} (3s)</button>
-      <button class="fire-btn" id="btnV" onclick="firePlaneSlot(2)">[V] ${PLANE_WEAPONS[pSlots[2]].name.split(' (')[0]} (3s)</button>
-      <button class="skill-btn" id="btnR" onclick="activateSkill()">${getSkillLabel()}</button>
-    `;
+  if (battleMode === 'endless') {
+    const chosen = ENDLESS_ROSTER[tdSelectedRosterIdx];
+    const coinWord = lang === 'en' ? 'coins' : 'xu';
+    document.getElementById('stats').innerHTML = lang === 'en'
+      ? `<b>Endless (Max ${TD_MAX_TOWERS}):</b> Selected <b>${chosen.name}</b> (${chosen.cost} ${coinWord} • Dmg ${chosen.dmg}) • Sell refund <b>50%</b> • Win unlocks <b>LEGENDARY</b>.`
+      : `<b>Vô tận (Max ${TD_MAX_TOWERS}):</b> Chọn <b>${chosen.name}</b> (${chosen.cost} ${coinWord} • Dmg ${chosen.dmg}) • Bán hoàn <b>50% xu</b> • Thắng mở <b>LEGENDARY</b>.`;
+  } else if (battleMode === 'hell') {
+    document.getElementById('stats').innerHTML = lang === 'en'
+      ? `<b>Hell Boss (50000 HP):</b> 3-unit squad • Phase 2 (&lt;=25000 HP) &amp; Phase 3 (&lt;=10000 HP) • Victory unlocks <b>LEGENDARY</b>.`
+      : `<b>Boss Địa Ngục (50000 HP):</b> Đội 3 khí tài • Phase 2 (&lt;=25000 HP) &amp; Phase 3 (&lt;=10000 HP) • Thắng mở <b>LEGENDARY</b>.`;
+  } else if (isNaval) {
+    document.getElementById('stats').innerHTML =
+      `<b>${u.name}</b> • ${ar.name} (${ar.hp}HP) • 3 slots <b>[X][C][V]</b> (150–300 dmg, 3s CD).`;
+  } else if (isPlane) {
+    document.getElementById('stats').innerHTML =
+      `<b>${u.name}</b> • ${ar.name} (${ar.hp}HP) • MG <b>[E]</b> + 3 slots <b>[X][C][V]</b> (3s CD).`;
   } else {
-    qf.innerHTML = `
-      <button class="fire-btn" id="btnX" onclick="fireNavalSlot(0)">🚀 [X] ${NAVAL_MISSILES[nSlots[0]].name.split(' (')[0]} (3s)</button>
-      <button class="fire-btn" id="btnC" onclick="fireNavalSlot(1)">🚀 [C] ${NAVAL_MISSILES[nSlots[1]].name.split(' (')[0]} (3s)</button>
-      <button class="fire-btn" id="btnV" onclick="fireNavalSlot(2)">🚀 [V] ${NAVAL_MISSILES[nSlots[2]].name.split(' (')[0]} (3s)</button>
-      <button class="skill-btn" id="btnR" onclick="activateSkill()">${getSkillLabel()}</button>
-    `;
+    document.getElementById('stats').innerHTML =
+      `<b>${u.name}</b> • ${ar.name} (${ar.hp}HP) • MG <b>[E]</b> + Cannon <b>[Q]</b> (Dmg ${ts.dmg} | Crit ${ts.critDmg} | CD ${ts.cdSec}s).`;
   }
 
-  const u = getUnit(), ar = getArmor();
-  const eu = getEnemyUnit(), ear = getEnemyArmor();
-  myX = 95;
-  myY = defaultYForMode(u.mode);
-  myMaxHp = ar.hp;
-  myHp = myMaxHp;
-
-  syncHellHpAndPos();
-  bossHp = BOSS_MAX_HP;
-  bossBarrelCd = [0, 0, 0];
-  bossPhase2Announced = false;
-  bossPhase3Announced = false;
-  bossLaserWarnTimer = 0;
-  bossLaserBeamTimer = 0;
-  bossAttackCycle = 0;
-  matchSummary = null;
-
-  enX = 560;
-  enMaxHp = battleMode === 'hell' ? BOSS_MAX_HP : (battleMode === 'normal' ? 400 : ear.hp);
-  enHp = enMaxHp;
-  enY = battleMode === 'hell' ? bossY : (battleMode === 'normal' ? 235 : defaultYForMode(eu.mode));
-
+  renderQuickFire();
   updateHpBars();
-  renderStats();
-  updateCooldownUI();
+  updateCooldownStrip();
 }
 
-function getSquadTotalHp(){
-  return hellSquadCfg.reduce((sum, s) => sum + Math.max(0, s.hp), 0);
-}
-function getSquadTotalMaxHp(){
-  return hellSquadCfg.reduce((sum, s) => sum + s.maxHp, 0);
-}
-
-function renderStats(){
-  const ar = getArmor();
-  if (battleMode === 'hell') {
-    document.getElementById('stats').innerHTML =
-      `🔥 <b>LEGEND Địa ngục: 3 khí tài vs Boss 50000 HP</b><br>` +
-      `⚡ Phase 2 (&lt;=${BOSS_PHASE2_HP} HP) • <b>Phase 3 (&lt;=${BOSS_PHASE3_HP} HP nhịp xả 1.15s cực dồn dập)</b><br>` +
-      `📊 Cuối trận hiển thị chi tiết sát thương từng khí tài.`;
+function renderQuickFire(){
+  const bar = document.getElementById('quickFire');
+  if (battleMode === 'endless') {
+    bar.innerHTML = `
+      <button type="button" class="skill-btn" onclick="setTdToolMode('place')">${t('tdModePlace')}</button>
+      <button type="button" class="fire-btn" onclick="setTdToolMode('sell')">${t('tdModeSell')}</button>
+    `;
     return;
   }
-
-  let modeTxt = 'Chế độ thường (Địch 400 HP)';
-  if (battleMode === 'sim') {
-    const moveNote = (hull === 'tank' || eHull === 'tank') ? ` • Tăng: ${simTankMove === 'stand' ? 'Đứng yên xả đạn' : 'Di chuyển rồi xả đạn'}` : '';
-    modeTxt = `Mô phỏng (${getEnemyName()}${moveNote})`;
-  } else if (battleMode === 'test') {
-    modeTxt = `Thử nghiệm tự lái vs ${getEnemyName()} (WASD/Mũi tên lái + Q/E/X/C/V/R)`;
+  const isNaval = hull === 'naval';
+  const isPlane = hull === 'plane';
+  let html = '';
+  if (!isNaval) {
+    html += `<button type="button" class="mg-btn" onclick="fireMachineGun()">🔫 ${lang === 'en' ? 'MG' : 'Súng máy'} [E]</button>`;
   }
-
-  if (hull === 'tank') {
-    const s = getTankShotSpec();
-    document.getElementById('stats').innerHTML =
-      `🎮 <b>${modeTxt}</b><br>` +
-      `🛡️ Giáp: <b>${ar.name}</b> (Giảm <b>${Math.round(ar.dr*100)}%</b> • Chặn <b>${Math.round(ar.block*100)}%</b>)<br>` +
-      `💥 Pháo <b>[Q]</b>: Dmg <b>${s.dmg}</b> (+22% khi áp sát) • Crit <b>${s.critDmg}</b> • Hồi <b>${s.cdSec}s</b><br>` +
-      `⛰️ Đạn thấp có thể bị <b>ụ đất</b> chắn • <b>[R]</b> bật khiên chủ động 2.5s.`;
-  } else if (hull === 'plane') {
-    document.getElementById('stats').innerHTML =
-      `🎮 <b>${modeTxt}</b><br>` +
-      `🛡️ Vỏ: <b>${ar.name}</b> (Giảm <b>${Math.round(ar.dr*100)}%</b> • Chặn <b>${Math.round(ar.block*100)}%</b>)<br>` +
-      `💣 Vũ khí [X-C-V]: Hồi <b>3.0s</b> + vệt khói cánh khi đổi hướng • Súng máy [E]: loạt 2<br>` +
-      `✨ <b>[R]</b> thả mồi bẫy nhiệt tăng né/chặn 2.5s (hồi 10s).`;
+  if (!isNaval && !isPlane) {
+    html += `<button type="button" class="fire-btn" onclick="fireTankCannon()">💥 ${lang === 'en' ? 'Cannon' : 'Pháo chính'} [Q]</button>`;
   } else {
-    document.getElementById('stats').innerHTML =
-      `🎮 <b>${modeTxt}</b><br>` +
-      `🛡️ Vỏ: <b>${ar.name}</b> (Giảm <b>${Math.round(ar.dr*100)}%</b> • Chặn <b>${Math.round(ar.block*100)}%</b>)<br>` +
-      `🚀 Tên lửa [X-C-V]: <b>150–300</b> dmg • Tàu chiến phóng loạt đôi • Tàu ngầm kháng đạn thường<br>` +
-      `✨ <b>[R]</b> kích hoạt Lặn sâu / Phòng thủ CIWS 2.5s (hồi 10s).`;
+    const list = isNaval ? NAVAL_MISSILES : PLANE_WEAPONS;
+    const slots = isNaval ? nSlots : pSlots;
+    const keys = ['X', 'C', 'V'];
+    slots.forEach((wIdx, sIdx) => {
+      const w = list[wIdx];
+      html += `<button type="button" class="fire-btn" onclick="fireSlotWeapon(${sIdx})">🚀 [${keys[sIdx]}] ${w.name.split(' (')[0]}</button>`;
+    });
   }
+  html += `<button type="button" class="skill-btn" onclick="triggerClassSkill()">${getSkillLabel()}</button>`;
+  bar.innerHTML = html;
+}
+
+function updateCooldownStrip(){
+  const strip = document.getElementById('cdStrip');
+  if (battleMode === 'endless') {
+    const plan = getWavePlan(tdWave);
+    const waveTag = plan.isBossWave
+      ? `<span class="cd-tag" style="color:#fda4af">🚨 BOSS WAVE: ${plan.bossName} (${plan.bossHp.toLocaleString()} HP • ${lang === 'en' ? 'Stun' : 'Khựng'} ${plan.bossStunSec}s)</span>`
+      : `<span class="cd-tag">🌊 Wave ${tdWave}: ${lang === 'en' ? 'Left' : 'Còn'} ${tdSpawnRemaining + tdEnemies.length} (Boss: ${plan.bossHp.toLocaleString()} HP)</span>`;
+    strip.innerHTML = `${waveTag}<span class="cd-tag">💸 ${lang === 'en' ? 'Sell = +50% coins' : 'Bán = +50% xu'}</span>`;
+    return;
+  }
+  const isNaval = hull === 'naval';
+  const isPlane = hull === 'plane';
+  const tags = [];
+  const readyWord = lang === 'en' ? 'Ready' : 'Sẵn sàng';
+  if (!isNaval && !isPlane) {
+    tags.push(`<span class="cd-tag">[Q]: <b>${cdCannon > 0 ? (cdCannon/FPS).toFixed(1)+'s' : readyWord}</b></span>`);
+    tags.push(`<span class="cd-tag">${lang === 'en' ? 'Jam' : 'Nổ nòng'}: <b>${Math.round(getTankShotSpec().burstChance*100)}%</b></span>`);
+    if (jamTimer > 0) tags.push(`<span class="cd-tag" style="color:#f87171">⚠️ ${lang === 'en' ? 'Jammed' : 'Kẹt nòng'}: <b>${(jamTimer/FPS).toFixed(1)}s</b></span>`);
+  } else {
+    const keys = ['X', 'C', 'V'];
+    keys.forEach((k, i) => {
+      tags.push(`<span class="cd-tag">[${k}]: <b>${cdSlots[i] > 0 ? (cdSlots[i]/FPS).toFixed(1)+'s' : readyWord}</b></span>`);
+    });
+  }
+  const activeWord = lang === 'en' ? 'Active' : 'Đang bật';
+  tags.push(`<span class="cd-tag">[R]: <b>${activeSkillTimer > 0 ? activeWord+' ('+(activeSkillTimer/FPS).toFixed(1)+'s)' : (cdSkill > 0 ? (cdSkill/FPS).toFixed(1)+'s' : readyWord)}</b></span>`);
+  strip.innerHTML = tags.join('');
 }
 
 function updateHpBars(){
-  if (battleMode === 'hell') {
-    const curMy = getSquadTotalHp();
-    const maxMy = Math.max(1, getSquadTotalMaxHp());
-    const curEn = Math.max(0, bossHp);
-    const phase = getBossPhase();
-    const phaseTag = curEn > 0 ? (phase === 3 ? ' [PHASE 3]' : (phase === 2 ? ' [PHASE 2]' : '')) : '';
-    document.getElementById('myHpLabel').textContent = `Tổng máu 3 khí tài: ${curMy}/${maxMy}`;
-    document.getElementById('enHpLabel').textContent = `${getEnemyName()}${phaseTag}: ${curEn}/${BOSS_MAX_HP}`;
-    document.getElementById('myHpBar').style.width = `${(curMy / maxMy) * 100}%`;
-    document.getElementById('enHpBar').style.width = `${(curEn / BOSS_MAX_HP) * 100}%`;
+  const coinWord = lang === 'en' ? 'coins' : 'xu';
+  if (battleMode === 'endless') {
+    document.getElementById('myHpLabel').textContent = lang === 'en'
+      ? `Placed Units: ${tdPlacedTowers.length}/${TD_MAX_TOWERS} (${tdCoins} ${coinWord})`
+      : `Khí tài đã đặt: ${tdPlacedTowers.length}/${TD_MAX_TOWERS} (${tdCoins} ${coinWord})`;
+    document.getElementById('myHpBar').style.width = `${Math.max(0, Math.min(100, (tdPlacedTowers.length / TD_MAX_TOWERS) * 100))}%`;
+    document.getElementById('enHpLabel').textContent = lang === 'en'
+      ? `${t('baseLabel')}: ${Math.max(0, tdBaseHp)}/${TD_BASE_MAX_HP} HP (-${TD_BREACH_DMG} HP per hit)`
+      : `${t('baseLabel')}: ${Math.max(0, tdBaseHp)}/${TD_BASE_MAX_HP} HP (Mất -${TD_BREACH_DMG} HP mỗi lần tông)`;
+    document.getElementById('enHpBar').style.width = `${Math.max(0, (tdBaseHp / TD_BASE_MAX_HP) * 100)}%`;
+    updateEndlessHud();
     return;
   }
 
-  myHp = Math.max(0, myHp);
-  enHp = Math.max(0, enHp);
-  document.getElementById('myHpLabel').textContent = `Máu của bạn: ${myHp}/${myMaxHp}`;
-  document.getElementById('enHpLabel').textContent = `${getEnemyName()}: ${enHp}/${enMaxHp}`;
-  document.getElementById('myHpBar').style.width = `${(myHp / myMaxHp) * 100}%`;
-  document.getElementById('enHpBar').style.width = `${(enHp / enMaxHp) * 100}%`;
-}
+  document.getElementById('myHpLabel').textContent = `${t('myHp')}: ${Math.max(0, Math.round(myHp))}/${myMaxHp}`;
+  document.getElementById('myHpBar').style.width = `${Math.max(0, (myHp / myMaxHp) * 100)}%`;
 
-function updateCooldownUI(){
-  const fmt = (f) => f > 0 ? `${(f / FPS).toFixed(1)}s` : 'Sẵn sàng';
-  const tags = [];
   if (battleMode === 'hell') {
     const phase = getBossPhase();
-    const phaseLabel = bossLaserWarnTimer > 0 ? '⚠️ CẢNH BÁO LASER' : (phase === 3 ? '🔥 PHASE 3 DỒN DẬP' : (phase === 2 ? '⚡ PHASE 2' : 'Phase 1'));
-    tags.push(`<span class="cd-tag">Nòng Boss #1: <b>${fmt(bossBarrelCd[0])}</b></span>`);
-    tags.push(`<span class="cd-tag">Nòng Boss #2: <b>${fmt(bossBarrelCd[1])}</b></span>`);
-    tags.push(`<span class="cd-tag">Nòng Boss #3: <b>${fmt(bossBarrelCd[2])}</b></span>`);
-    tags.push(`<span class="cd-tag">Trạng thái: <b>${phaseLabel}</b></span>`);
-    document.getElementById('cdStrip').innerHTML = tags.join('');
+    document.getElementById('enHpLabel').textContent = `${t('hellBossLabel')} [Phase ${phase}]: ${Math.max(0, Math.round(bossHp))}/${BOSS_MAX_HP}`;
+    document.getElementById('enHpBar').style.width = `${Math.max(0, (bossHp / BOSS_MAX_HP) * 100)}%`;
+  } else {
+    document.getElementById('enHpLabel').textContent = `${getEnemyName()}: ${Math.max(0, Math.round(enHp))}/${enMaxHp}`;
+    document.getElementById('enHpBar').style.width = `${Math.max(0, (enHp / enMaxHp) * 100)}%`;
+  }
+}
+
+function resetMatch(keepRunning = false){
+  const ar = getArmor(), u = getUnit();
+  myMaxHp = ar.hp; myHp = ar.hp;
+  myX = 95; myY = defaultYForMode(u.mode); myRoamDir = 1;
+
+  if (battleMode === 'endless') {
+    resetEndlessState();
+    running = keepRunning;
+    matchSummary = null;
+    hudMsg = lang === 'en'
+      ? `Endless mode ready! 200 coins, pick from 6 units up to ${TD_MAX_TOWERS} placed.`
+      : `Chế độ Vô tận đã sẵn sàng! Có 200 xu, chọn 1 trong 6 khí tài đặt tối đa ${TD_MAX_TOWERS} con.`;
+    updateHpBars();
+    updateCooldownStrip();
     return;
   }
 
-  if (hull === 'tank') {
-    tags.push(`<span class="cd-tag">Pháo [Q]: <b>${fmt(cdCannon)}</b></span>`);
-    tags.push(`<span class="cd-tag">Súng máy [E]: <b>Loạt 2</b></span>`);
-    tags.push(`<span class="cd-tag">Kỹ năng [R]: <b>${activeSkillTimer > 0 ? 'ĐANG BẬT' : fmt(cdSkill)}</b></span>`);
-    const bQ = document.getElementById('btnQ'), bE = document.getElementById('btnE'), bR = document.getElementById('btnR');
-    if (bQ) bQ.disabled = cdCannon > 0 || jamTimer > 0;
-    if (bE) bE.disabled = false;
-    if (bR) bR.disabled = cdSkill > 0 || activeSkillTimer > 0;
-  } else if (hull === 'plane') {
-    tags.push(`<span class="cd-tag">Súng máy [E]: <b>Loạt 2</b></span>`);
-    tags.push(`<span class="cd-tag">[X] <b>${fmt(cdSlots[0])}</b></span>`);
-    tags.push(`<span class="cd-tag">[C] <b>${fmt(cdSlots[1])}</b></span>`);
-    tags.push(`<span class="cd-tag">[V] <b>${fmt(cdSlots[2])}</b></span>`);
-    tags.push(`<span class="cd-tag">[R] <b>${activeSkillTimer > 0 ? 'ĐANG BẬT' : fmt(cdSkill)}</b></span>`);
-    const bE = document.getElementById('btnE'), bR = document.getElementById('btnR');
-    if (bE) bE.disabled = false;
-    if (bR) bR.disabled = cdSkill > 0 || activeSkillTimer > 0;
-    ['btnX','btnC','btnV'].forEach((id, idx) => {
-      const el = document.getElementById(id);
-      if (el) el.disabled = cdSlots[idx] > 0 || jamTimer > 0;
-    });
+  if (battleMode === 'hell') {
+    bossHp = BOSS_MAX_HP;
+    bossBarrelCd = [28, 52, 76];
+    bossPhase2Announced = false;
+    bossPhase3Announced = false;
+    bossLaserWarnTimer = 0;
+    bossLaserBeamTimer = 0;
+    bossAttackCycle = 0;
+    syncHellHpAndPos();
+  } else if (battleMode === 'normal') {
+    enMaxHp = 400; enHp = 400;
+    enX = 560; enY = 235; enRoamDir = -1;
   } else {
-    tags.push(`<span class="cd-tag">[X] <b>${fmt(cdSlots[0])}</b></span>`);
-    tags.push(`<span class="cd-tag">[C] <b>${fmt(cdSlots[1])}</b></span>`);
-    tags.push(`<span class="cd-tag">[V] <b>${fmt(cdSlots[2])}</b></span>`);
-    tags.push(`<span class="cd-tag">[R] <b>${activeSkillTimer > 0 ? 'ĐANG BẬT' : fmt(cdSkill)}</b></span>`);
-    const bR = document.getElementById('btnR');
-    if (bR) bR.disabled = cdSkill > 0 || activeSkillTimer > 0;
-    ['btnX','btnC','btnV'].forEach((id, idx) => {
-      const el = document.getElementById(id);
-      if (el) el.disabled = cdSlots[idx] > 0 || jamTimer > 0;
-    });
+    const ear = getEnemyArmor(), eu = getEnemyUnit();
+    enMaxHp = ear.hp; enHp = ear.hp;
+    enX = 560; enY = defaultYForMode(eu.mode); enRoamDir = -1;
   }
-  document.getElementById('cdStrip').innerHTML = tags.join('');
-}
 
-function activateSkill(){
-  if (battleMode === 'hell' || myHp <= 0 || cdSkill > 0 || activeSkillTimer > 0) return;
-  const m = getUnit().mode;
-  cdSkill = 10 * FPS;
-  activeSkillTimer = Math.round(2.5 * FPS);
-  skillType = m === 'land' ? 'shield' : (m === 'air' ? 'flare' : 'naval_def');
-  playSfx('skill');
-  if (skillType === 'shield') {
-    addPopup(myX, myY - 30, '🛡️ KHIÊN CHỦ ĐỘNG!', '#38bdf8');
-    hudMsg = 'Kích hoạt Khiên phản ứng chủ động (2.5s)!';
-  } else if (skillType === 'flare') {
-    addPopup(myX, myY - 30, '✨ MỒI BẪY NHIỆT!', '#fbbf24');
-    hudMsg = 'Thả Mồi bẫy nhiệt tăng né/chặn (2.5s)!';
-  } else {
-    addPopup(myX, myY - 30, '🌊 PHÒNG THỦ [R]!', '#34d399');
-    hudMsg = 'Kích hoạt Lặn sâu / Phòng thủ CIWS (2.5s)!';
-  }
-}
-
-function triggerBarrelBurst(dmgPenalty){
-  jamTimer = 110;
-  heat = 0;
-  shakeTimer = 14;
-  playSfx('boom');
-  spawnShockwave(myX, myY - 10, '#ff7b72', 36);
-  spawnExplosion(myX, myY - 10, '#ff7b72', 18, 3.8);
-  myHp = Math.max(0, myHp - dmgPenalty);
+  heat = 0; jamTimer = 0; cdCannon = 0; cdSlots = [0, 0, 0]; cdSkill = 0; activeSkillTimer = 0; skillType = '';
+  enCdCannon = 35; enCdHeavy = 75;
+  shots = []; particles = []; popups = []; burstQueue = []; shockwaves = [];
+  matchSummary = null;
+  running = keepRunning;
+  hudMsg = lang === 'en' ? 'HP restored & barrel repaired.' : 'Đã hồi máu & sửa nòng.';
   updateHpBars();
-  addPopup(myX, myY - 28, `💥 NỔ NÒNG -${dmgPenalty} HP!`, '#ff7b72');
-  hudMsg = `💥 NỔ NÒNG! Mất ${dmgPenalty} HP và kẹt tạm thời!`;
-  if (myHp <= 0) {
-    running = false;
-    document.getElementById('runBtn').textContent = 'Chạy thử';
-    finishMatch(false, 'THẤT BẠI — NỔ NÒNG HẾT MÁU', 'Khí tài phát nổ do quá nhiệt / rủi ro nòng.');
-  }
-  renderStats();
+  updateCooldownStrip();
 }
 
-function emitSingleMGShot(){
-  if (hull === 'naval' || myHp <= 0) return;
-  const u = getUnit(), mg = getMG();
-  const targetMode = battleMode === 'normal' ? 'land' : getEnemyUnit().mode;
-  const mult = getMatchupMultiplier('land', targetMode, 'none', myX, enX);
-  const dmg = Math.max(2, Math.round((mg.minDmg + Math.floor(Math.random() * (mg.maxDmg - mg.minDmg + 1))) * mult));
-  const effAcc = Math.min(0.99, mg.acc + (u.accBonus || 0));
-  const isHit = Math.random() < effAcc;
-  const aimY = isHit ? enY : enY + (Math.random() < 0.5 ? -24 : 24);
-  playSfx('mg');
-  shots.push({
-    side: 'my', x: myX + 26, y: myY - (hull === 'tank' ? 16 : 2),
-    vx: 14, vy: (aimY - myY) / 32, dmg, isCrit: false, isHit, isHeavyMissile: false, traj: 'straight', color: mg.color
-  });
-}
+function applyDamageToTarget(targetKind, rawDmg, xPos, yPos, color = '#ff7b72', sourceHellIdx = -1){
+  if (matchSummary) return;
 
-function fireMG(){
-  if (hull === 'naval' || myHp <= 0) return;
-  emitSingleMGShot();
-  burstQueue.push({ delay: 6, fn: emitSingleMGShot });
-  hudMsg = `Súng máy [E] bắn loạt 2 viên!`;
-}
+  if (battleMode === 'hell' && targetKind === 'enemy') {
+    const dmg = Math.max(1, Math.round(rawDmg));
+    bossHp = Math.max(0, bossHp - dmg);
+    if (sourceHellIdx >= 0 && hellSquadCfg[sourceHellIdx]) {
+      hellSquadCfg[sourceHellIdx].dmgDealt += dmg;
+    }
+    addPopup(xPos, yPos - 12, `-${dmg}`, color);
+    spawnExplosion(xPos, yPos, color, 8, 2.5);
 
-function fireTank(){
-  if (hull !== 'tank' || myHp <= 0 || cdCannon > 0) return;
-  if (jamTimer > 0) {
-    addPopup(myX, myY - 22, 'Nòng đang kẹt!', '#ffa657');
+    if (!bossPhase2Announced && bossHp <= BOSS_PHASE2_HP && bossHp > 0) {
+      bossPhase2Announced = true;
+      shakeTimer = 18;
+      spawnShockwave(bossX, bossY, '#f59e0b', 95);
+      addPopup(bossX, bossY - 45, 'PHASE 2: ENRAGE!', '#fbbf24');
+    }
+    if (!bossPhase3Announced && bossHp <= BOSS_PHASE3_HP && bossHp > 0) {
+      bossPhase3Announced = true;
+      shakeTimer = 26;
+      spawnShockwave(bossX, bossY, '#ef4444', 120);
+      addPopup(bossX, bossY - 58, 'PHASE 3: OVERDRIVE!', '#f87171');
+    }
+
+    updateHpBars();
+    if (bossHp <= 0) {
+      running = false;
+      playSfx('boom');
+      spawnExplosion(bossX, bossY, '#f97316', 36, 5.2);
+      spawnShockwave(bossX, bossY, '#fde047', 130);
+      finishMatch(true, t('hellWinTitle'), t('hellWinNote'));
+    }
     return;
   }
-  const s = getTankShotSpec();
-  cdCannon = Math.round(s.cdSec * FPS);
-  if (Math.random() < s.burstChance) {
-    triggerBarrelBurst(18);
-    return;
-  }
-  heat = Math.min(4, heat + 1);
-  const targetMode = battleMode === 'normal' ? 'land' : getEnemyUnit().mode;
-  const mult = getMatchupMultiplier('land', targetMode, s.ammoId, myX, enX);
-  const isCrit = Math.random() < s.critRate;
-  const isHit = Math.random() < s.acc;
-  const finalDmg = Math.max(4, Math.round((isCrit ? s.critDmg : s.dmg) * mult));
-  const spreadY = isHit ? 0 : (Math.random() < 0.5 ? -26 : 26);
 
-  playSfx('cannon');
-  spawnExplosion(myX + 24 + s.len * 0.6, myY - 14, s.color, 6, 2.0);
-  shots.push({
-    side: 'my', x: myX + 24 + s.len * 0.6, y: myY - 14,
-    vx: 11, vy: spreadY / 36 - 0.8, dmg: finalDmg, isCrit, isHit, isHeavyMissile: false, traj: 'arc', color: s.color
-  });
-  hudMsg = `Pháo [Q] (${isHit ? finalDmg + ' dmg' : 'Trượt'} • Hồi ${s.cdSec}s)`;
-}
-
-function firePlaneSlot(slotIdx){
-  if (hull !== 'plane' || myHp <= 0 || cdSlots[slotIdx] > 0) return;
-  if (jamTimer > 0) {
-    addPopup(myX, myY - 22, 'Vũ khí kẹt!', '#ffa657');
-    return;
-  }
-  const u = getUnit();
-  const w = PLANE_WEAPONS[pSlots[slotIdx]];
-  cdSlots[slotIdx] = Math.round(w.cdSec * FPS);
-  if (Math.random() < w.burst) {
-    triggerBarrelBurst(18);
-    return;
-  }
-  const targetMode = battleMode === 'normal' ? 'land' : getEnemyUnit().mode;
-  const mult = getMatchupMultiplier('air', targetMode, 'none', myX, enX);
-  const isCrit = Math.random() < 0.25;
-  const isHit = Math.random() < Math.min(0.99, w.acc + (u.accBonus || 0));
-  const rawDmg = isCrit ? w.critDmg : Math.min(50, w.dmg + (u.dmgBonus || 0));
-  const finalDmg = Math.max(5, Math.round(rawDmg * mult));
-  const aimY = isHit ? enY : enY + (Math.random() < 0.5 ? -34 : 34);
-
-  playSfx('missile');
-  shots.push({
-    side: 'my', x: myX + 28, y: myY,
-    vx: 11, vy: (aimY - myY) / 42 + (w.kind === 'arc' ? -1.4 : 0),
-    dmg: finalDmg, isCrit, isHit, isHeavyMissile: true, traj: w.kind, targetY: aimY, color: w.color
-  });
-  hudMsg = `${w.name.split(' (')[0]} [${['X','C','V'][slotIdx]}] • Hồi 3.0s`;
-}
-
-function fireNavalSlot(slotIdx){
-  if (hull !== 'naval' || myHp <= 0 || cdSlots[slotIdx] > 0) return;
-  if (jamTimer > 0) {
-    addPopup(myX, myY - 22, 'Bệ phóng kẹt!', '#ffa657');
-    return;
-  }
-  const u = getUnit();
-  const m = NAVAL_MISSILES[nSlots[slotIdx]];
-  cdSlots[slotIdx] = Math.round(m.cdSec * FPS);
-  if (Math.random() < m.burst) {
-    triggerBarrelBurst(20);
-    return;
-  }
-  const targetMode = battleMode === 'normal' ? 'land' : getEnemyUnit().mode;
-  const mult = getMatchupMultiplier(u.mode, targetMode, 'missile', myX, enX);
-  const finalDmg = Math.round(m.dmg * mult);
-  const isHit = Math.random() < Math.min(1.0, m.acc + (u.accBonus || 0));
-  const aimY = isHit ? enY : enY + (Math.random() < 0.5 ? -20 : 20);
-
-  playSfx('missile');
-  const salvoCount = u.mode === 'surface' ? 2 : 1;
-  for (let s = 0; s < salvoCount; s++) {
-    const offY = salvoCount === 2 ? (s === 0 ? -5 : 5) : 0;
-    shots.push({
-      side: 'my', x: myX + 30, y: myY - 6 + offY,
-      vx: 12, vy: (aimY - (myY - 6 + offY)) / 40 + (m.kind === 'arc' ? -1.8 : 0),
-      dmg: salvoCount === 2 ? Math.round(finalDmg * 0.62) : finalDmg,
-      isCrit: false, isHit, isHeavyMissile: true, traj: m.kind, targetY: aimY, color: m.color
-    });
-  }
-  hudMsg = `${m.name.split(' (')[0]} [${['X','C','V'][slotIdx]}]${u.mode === 'surface' ? ' (Loạt 2)' : ''} • Hồi 3.0s`;
-}
-
-function fireHellSquadUnit(s, idx){
-  if (s.hp <= 0 || bossHp <= 0) return;
-  const u = UNITS[s.hull][s.unitIdx];
-
-  if (s.hull === 'naval') {
-    if (s.cdMain > 0) return;
-    const m = NAVAL_MISSILES[s.wepIdx] || NAVAL_MISSILES[2];
-    s.cdMain = Math.round(m.cdSec * FPS);
-    playSfx('missile');
-    shots.push({
-      side: 'my', attackerSquadIdx: idx, x: s.x + 28, y: s.y - 6,
-      vx: 11.5, vy: (bossY - (s.y - 6)) / 42 + (m.kind === 'arc' ? -1.6 : 0),
-      dmg: m.dmg, isCrit: false, isHit: true, isHeavyMissile: true, traj: m.kind, targetY: bossY, color: m.color
-    });
-  } else if (s.hull === 'plane') {
-    if (s.cdMain > 0) return;
-    const w = PLANE_WEAPONS[s.wepIdx] || PLANE_WEAPONS[1];
-    s.cdMain = Math.round(w.cdSec * FPS);
-    const isCrit = Math.random() < 0.25;
-    const dmg = isCrit ? w.critDmg : Math.min(50, w.dmg + (u.dmgBonus || 0));
-    playSfx('missile');
-    shots.push({
-      side: 'my', attackerSquadIdx: idx, x: s.x + 28, y: s.y,
-      vx: 11, vy: (bossY - s.y) / 42 + (w.kind === 'arc' ? -1.3 : 0),
-      dmg, isCrit, isHit: true, isHeavyMissile: true, traj: w.kind, targetY: bossY, color: w.color
-    });
-  } else {
-    if (s.cdMain > 0) {
-      const mg = MACHINE_GUNS[1];
-      const dmg = mg.minDmg + Math.floor(Math.random() * (mg.maxDmg - mg.minDmg + 1));
-      shots.push({
-        side: 'my', attackerSquadIdx: idx, x: s.x + 26, y: s.y - 14,
-        vx: 13.5, vy: (bossY - s.y) / 36, dmg, isCrit: false, isHit: true, isHeavyMissile: false, traj: 'straight', color: mg.color
-      });
+  if (targetKind === 'enemy') {
+    if (battleMode === 'test') {
+      const dmg = Math.max(1, Math.round(rawDmg));
+      addPopup(xPos, yPos - 10, `-${dmg} (TEST)`, color);
+      spawnExplosion(xPos, yPos, color, 7, 2.2);
       return;
     }
-    const c = CANNONS[s.wepIdx] || CANNONS[2];
-    const a = AMMOS[2];
-    s.cdMain = Math.round(c.cdSec * FPS);
-    const isCrit = Math.random() < 0.32;
-    const dmg = isCrit ? a.critDmg : Math.min(50, c.baseDmg + a.dmgMod + (u.dmgBonus || 0));
-    playSfx('cannon');
-    shots.push({
-      side: 'my', attackerSquadIdx: idx, x: s.x + 30, y: s.y - 13,
-      vx: 11, vy: (bossY - s.y) / 38 - 0.8, dmg, isCrit, isHit: true, isHeavyMissile: false, traj: 'arc', color: a.color
-    });
-  }
-}
-
-function bossFireAllThreeBarrels(){
-  if (bossHp <= 0) return;
-  if (bossBarrelCd[0] > 0 || bossBarrelCd[1] > 0 || bossBarrelCd[2] > 0) return;
-
-  const aliveUnits = hellSquadCfg.filter(u => u.hp > 0);
-  if (aliveUnits.length === 0) return;
-
-  const phase = getBossPhase();
-  const cdSec = phase === 3 ? 1.15 : (phase === 2 ? 1.65 : 2.4);
-  bossAttackCycle++;
-  const isSpreadVolley = (phase === 3 && bossAttackCycle % 2 === 1) || (phase === 2 && bossAttackCycle % 2 === 0);
-
-  const barrelOffsets = [-22, 0, 22];
-  const baseDmg = phase === 3 ? 42 : (phase === 2 ? 34 : 26);
-  const midDmg = phase === 3 ? 52 : (phase === 2 ? 42 : 32);
-  const critRate = phase === 3 ? 0.38 : (phase === 2 ? 0.30 : 0.22);
-
-  const barrelSpecs = [
-    { dmg: baseDmg, crit: baseDmg + 28, color: phase === 3 ? '#ff4d4d' : '#ff7b72', heavy: false, traj: 'arc' },
-    { dmg: midDmg, crit: midDmg + 34, color: phase === 3 ? '#f97316' : '#fb923c', heavy: true, traj: 'homing' },
-    { dmg: baseDmg, crit: baseDmg + 28, color: phase === 3 ? '#ef4444' : '#f87171', heavy: false, traj: 'straight' }
-  ];
-
-  playSfx('cannon');
-  for (let b = 0; b < 3; b++) {
-    bossBarrelCd[b] = Math.round(cdSec * FPS);
-    const target = aliveUnits[b % aliveUnits.length];
-    const startX = bossX - 42;
-    const startY = bossY + barrelOffsets[b];
-    const isCrit = Math.random() < critRate;
-    const dmg = isCrit ? barrelSpecs[b].crit : barrelSpecs[b].dmg;
-    const fanVy = isSpreadVolley ? (b - 1) * (phase === 3 ? 1.75 : 1.45) : 0;
-
-    shots.push({
-      side: 'en',
-      targetSquadIdx: hellSquadCfg.indexOf(target),
-      x: startX,
-      y: startY,
-      vx: phase === 3 ? -12.2 : (phase === 2 ? -10.8 : -9.2),
-      vy: (target.y - startY) / (phase === 3 ? 38 : (phase === 2 ? 44 : 52)) + (barrelSpecs[b].traj === 'arc' ? -0.9 : 0) + fanVy,
-      dmg,
-      isCrit,
-      isHit: true,
-      isHeavyMissile: barrelSpecs[b].heavy,
-      traj: isSpreadVolley ? 'straight' : barrelSpecs[b].traj,
-      targetY: target.y,
-      color: barrelSpecs[b].color
-    });
-  }
-
-  if (phase === 3) {
-    hudMsg = isSpreadVolley
-      ? '🔥 BOSS PHASE 3 DỒN DẬP: XẢ TỎA QUẠT 1.15s!'
-      : '🔥 BOSS PHASE 3 (DƯỚI 10000 HP) NÃ ĐẠN CỰC NHANH!';
-  } else if (isSpreadVolley) {
-    hudMsg = '🔥 BOSS PHASE 2 BẮN ĐẠN TỎA QUẠT!';
-  } else if (phase === 2) {
-    hudMsg = `⚡ BOSS PHASE 2 (DƯỚI ${BOSS_PHASE2_HP} HP) XẢ 3 NÒNG TỐC ĐỘ CAO!`;
-  } else {
-    hudMsg = '💥 TRỤ BOSS (50000 HP) KHAI HỎA ĐỒNG LOẠT CẢ 3 NÒNG!';
-  }
-}
-
-function enemyFire(){
-  if (battleMode === 'normal') {
-    const hitRoll = Math.random() < 0.78;
-    const aimY = hitRoll ? myY : myY + (Math.random() < 0.5 ? -30 : 30);
-    const isCrit = Math.random() < 0.18;
-    shots.push({
-      side: 'en', x: enX - 42, y: enY - 12,
-      vx: -8, vy: (aimY - enY) / 56 - 0.7, dmg: isCrit ? 65 : 30, isCrit, isHit: true, isHeavyMissile: false, traj: 'arc', color: '#ff7b72'
-    });
+    const ear = getEnemyArmor();
+    const afterDr = Math.max(1, Math.round(rawDmg * (1 - (battleMode === 'normal' ? 0.25 : ear.dr))));
+    enHp = Math.max(0, enHp - afterDr);
+    addPopup(xPos, yPos - 10, `-${afterDr}`, color);
+    spawnExplosion(xPos, yPos, color, 8, 2.4);
+    updateHpBars();
+    if (enHp <= 0) {
+      running = false;
+      playSfx('boom');
+      spawnExplosion(enX, enY, '#fb923c', 26, 4.2);
+      finishMatch(true, t('winTitle'), t('winNote'));
+    }
     return;
   }
 
-  const eu = getEnemyUnit();
-  if (eHull === 'naval') {
-    if (enCdHeavy > 0) return;
-    const m = NAVAL_MISSILES[Math.floor(Math.random() * NAVAL_MISSILES.length)];
-    enCdHeavy = Math.round(m.cdSec * FPS);
-    const mult = getMatchupMultiplier(eu.mode, getUnit().mode, 'missile', enX, myX);
-    const isHit = Math.random() < m.acc;
-    const aimY = isHit ? myY : myY + (Math.random() < 0.5 ? -20 : 20);
-    shots.push({
-      side: 'en', x: enX - 30, y: enY - 6,
-      vx: -11, vy: (aimY - (enY - 6)) / 42 + (m.kind === 'arc' ? -1.4 : 0),
-      dmg: Math.round(m.dmg * mult), isCrit: false, isHit, isHeavyMissile: true, traj: m.kind, targetY: aimY, color: '#fb7185'
-    });
-  } else if (eHull === 'plane') {
-    if (enCdHeavy > 0) return;
-    const w = PLANE_WEAPONS[Math.floor(Math.random() * PLANE_WEAPONS.length)];
-    enCdHeavy = Math.round(w.cdSec * FPS);
-    const mult = getMatchupMultiplier('air', getUnit().mode, 'none', enX, myX);
-    const isCrit = Math.random() < 0.24;
-    const isHit = Math.random() < Math.min(0.99, w.acc + (eu.accBonus || 0));
-    const aimY = isHit ? myY : myY + (Math.random() < 0.5 ? -28 : 28);
-    shots.push({
-      side: 'en', x: enX - 28, y: enY,
-      vx: -10.5, vy: (aimY - myY) / 42 + (w.kind === 'arc' ? -1.2 : 0),
-      dmg: Math.max(4, Math.round((isCrit ? w.critDmg : Math.min(50, w.dmg + (eu.dmgBonus || 0))) * mult)),
-      isCrit, isHit, isHeavyMissile: true, traj: w.kind, targetY: aimY, color: '#fda4af'
-    });
+  if (battleMode === 'hell' && typeof targetKind === 'number') {
+    const slot = hellSquadCfg[targetKind];
+    if (!slot || slot.hp <= 0) return;
+    const ar = ARMORS[slot.hull][slot.armorIdx];
+    if (Math.random() < ar.block) {
+      playSfx('block');
+      addPopup(slot.x, slot.y - 12, lang === 'en' ? 'BLOCK!' : 'CHẶN!', '#38bdf8');
+      return;
+    }
+    const dmg = Math.max(1, Math.round(rawDmg * (1 - ar.dr)));
+    slot.hp = Math.max(0, slot.hp - dmg);
+    addPopup(slot.x, slot.y - 12, `-${dmg}`, '#f87171');
+    spawnExplosion(slot.x, slot.y, '#ef4444', 7, 2.2);
+    if (slot.hp <= 0) {
+      playSfx('boom');
+      spawnExplosion(slot.x, slot.y, '#f97316', 20, 3.6);
+    }
+    const aliveCount = hellSquadCfg.filter(s => s.hp > 0).length;
+    if (aliveCount === 0) {
+      running = false;
+      finishMatch(false, t('hellLoseTitle'), t('hellLoseNote'));
+    }
+    return;
+  }
+
+  if (battleMode === 'test') {
+    addPopup(xPos, yPos - 10, 'BLOCK (TEST)', '#38bdf8');
+    return;
+  }
+
+  const ar = getArmor();
+  if (activeSkillTimer > 0 && skillType === 'evade' && Math.random() < 0.65) {
+    playSfx('block');
+    addPopup(myX, myY - 12, lang === 'en' ? 'EVADED!' : 'NÉ THÀNH CÔNG!', '#38bdf8');
+    return;
+  }
+  if (Math.random() < ar.block) {
+    playSfx('block');
+    addPopup(myX, myY - 12, lang === 'en' ? 'BLOCK!' : 'ĐÁNH CHẶN!', '#38bdf8');
+    return;
+  }
+  let dr = ar.dr;
+  if (activeSkillTimer > 0 && skillType === 'era') dr = Math.min(0.75, dr + 0.30);
+  const dmg = Math.max(1, Math.round(rawDmg * (1 - dr)));
+  myHp = Math.max(0, myHp - dmg);
+  addPopup(myX, myY - 10, `-${dmg}`, '#f87171');
+  spawnExplosion(myX, myY, '#ef4444', 8, 2.4);
+  updateHpBars();
+  if (myHp <= 0) {
+    running = false;
+    playSfx('boom');
+    spawnExplosion(myX, myY, '#f97316', 24, 4.0);
+    finishMatch(false, t('loseTitle'), t('loseNote'));
+  }
+}
+
+function triggerClassSkill(){
+  if (battleMode === 'endless') return;
+  if (cdSkill > 0) {
+    hudMsg = lang === 'en' ? `Skill [R] cooling down (${(cdSkill/FPS).toFixed(1)}s).` : `Kỹ năng [R] đang hồi (${(cdSkill/FPS).toFixed(1)}s).`;
+    return;
+  }
+  const m = getUnit().mode;
+  activeSkillTimer = 10 * FPS;
+  cdSkill = 16 * FPS;
+  playSfx('skill');
+  if (m === 'land') {
+    skillType = 'era';
+    spawnShockwave(myX, myY, '#facc15', 52);
+    addPopup(myX, myY - 16, 'ERA 10s!', '#fde047');
+  } else if (m === 'air') {
+    skillType = 'flare';
+    spawnShockwave(myX, myY, '#38bdf8', 52);
+    addPopup(myX, myY - 16, 'FLARES 10s!', '#7dd3fc');
   } else {
-    if (enCdCannon > 0) return;
-    const c = CANNONS[Math.floor(Math.random() * CANNONS.length)];
-    const a = AMMOS[Math.floor(Math.random() * AMMOS.length)];
-    enCdCannon = Math.round(c.cdSec * FPS);
-    const mult = getMatchupMultiplier('land', getUnit().mode, a.id, enX, myX);
-    const isCrit = Math.random() < (c.critRate + a.critBonus);
-    const isHit = Math.random() < Math.min(0.98, a.acc + (eu.accBonus || 0));
-    const aimY = isHit ? myY : myY + (Math.random() < 0.5 ? -26 : 26);
-    shots.push({
-      side: 'en', x: enX - 30, y: enY - 12,
-      vx: -10, vy: (aimY - (enY - 12)) / 44 - 0.8,
-      dmg: Math.max(4, Math.round((isCrit ? a.critDmg : Math.min(50, c.baseDmg + a.dmgMod + (eu.dmgBonus || 0))) * mult)),
-      isCrit, isHit, isHeavyMissile: false, traj: 'arc', color: '#ff7b72'
-    });
+    skillType = 'evade';
+    spawnShockwave(myX, myY, '#34d399', 52);
+    addPopup(myX, myY - 16, 'EVADE 10s!', '#6ee7b7');
   }
+  updateCooldownStrip();
 }
 
-function fullReset(){
-  shots = []; particles = []; popups = []; burstQueue = []; shockwaves = [];
-  heat = 0; jamTimer = 0; enCd = 20; shakeTimer = 0;
-  cdCannon = 0; cdSlots = [0, 0, 0]; cdSkill = 0; activeSkillTimer = 0; skillType = '';
-  enCdCannon = 0; enCdHeavy = 0;
-  bossLaserWarnTimer = 0; bossLaserBeamTimer = 0; bossAttackCycle = 0;
-  matchSummary = null;
-  running = false;
-  document.getElementById('runBtn').textContent = 'Chạy thử';
-  populateUI();
-  hudMsg = 'Đã hồi đầy máu & sửa xong nòng!';
-}
+function fireMachineGun(){
+  if (battleMode === 'endless' || hull === 'naval') return;
+  const mg = getMG(), u = getUnit();
+  const targetX = battleMode === 'hell' ? bossX : enX;
+  const targetY = battleMode === 'hell' ? bossY : enY;
+  const targetMode = battleMode === 'hell' ? 'land' : getEnemyUnit().mode;
 
-function clampMyPosition(mode){
-  myX = Math.max(45, Math.min(350, myX));
-  if (mode === 'air') myY = Math.max(24, Math.min(176, myY));
-  else if (mode === 'surface') myY = 256;
-  else if (mode === 'sub') myY = Math.max(274, Math.min(328, myY));
-  else myY = 235;
-}
-
-function hitTerrainMound(x, y){
-  for (const m of TERRAIN_MOUNDS) {
-    const dx = (x - m.x) / m.rx;
-    const dy = (y - m.y) / m.ry;
-    if (dx * dx + dy * dy <= 0.85) return true;
-  }
-  return false;
-}
-
-function stepSimulation(){
-  for (let i = burstQueue.length - 1; i >= 0; i--) {
-    burstQueue[i].delay--;
-    if (burstQueue[i].delay <= 0) {
-      burstQueue[i].fn();
-      burstQueue.splice(i, 1);
-    }
-  }
-
-  if (jamTimer > 0) {
-    jamTimer--;
-    if (jamTimer === 0) renderStats();
-  }
-  if (shakeTimer > 0) shakeTimer--;
-  if (cdCannon > 0) cdCannon--;
-  if (cdSkill > 0) cdSkill--;
-  if (activeSkillTimer > 0) activeSkillTimer--;
-  for (let i = 0; i < 3; i++) if (cdSlots[i] > 0) cdSlots[i]--;
-  if (enCdCannon > 0) enCdCannon--;
-  if (enCdHeavy > 0) enCdHeavy--;
-  for (let b = 0; b < 3; b++) if (bossBarrelCd[b] > 0) bossBarrelCd[b]--;
-  if (heat > 0 && Math.random() < 0.025) heat--;
-
-  const bossPhase = getBossPhase();
-  const isHellStorm = battleMode === 'hell' && bossHp > 0 && bossPhase >= 2;
-  if (isHellStorm && rainDrops.length < (bossPhase === 3 ? 54 : 36) && Math.random() < (bossPhase === 3 ? 0.9 : 0.7)) {
-    rainDrops.push({
-      x: Math.random() * cv.width,
-      y: -10,
-      vx: bossPhase === 3 ? -2.4 : -1.6,
-      vy: bossPhase === 3 ? (9.0 + Math.random() * 2.5) : (7.5 + Math.random() * 2.5)
-    });
-  }
-  for (let r = rainDrops.length - 1; r >= 0; r--) {
-    rainDrops[r].x += rainDrops[r].vx;
-    rainDrops[r].y += rainDrops[r].vy;
-    if (rainDrops[r].y > cv.height) rainDrops.splice(r, 1);
-  }
-
-  const u = getUnit(), ar = getArmor();
-  const eu = getEnemyUnit(), ear = getEnemyArmor();
-
-  if (u.mode === 'air' && myHp > 0 && (running || battleMode === 'test') && Math.random() < 0.45) {
-    spawnSmoke(myX - 18, myY - 12, 'rgba(226,232,240,0.28)', 2.2);
-    spawnSmoke(myX - 18, myY + 12, 'rgba(226,232,240,0.28)', 2.2);
-  }
-
-  if (battleMode === 'hell' && running && bossHp > 0 && getSquadTotalHp() > 0) {
-    if (bossHp <= BOSS_PHASE2_HP && !bossPhase2Announced) {
-      bossPhase2Announced = true;
-      bossLaserWarnTimer = 48;
-      shakeTimer = 16;
-      playSfx('boom');
-      spawnShockwave(bossX, bossY, '#fb923c', 64);
-      spawnExplosion(bossX, bossY, '#ff7b72', 24, 4.2);
-      addPopup(bossX - 36, bossY - 46, '⚡ PHASE 2!', '#fb923c');
-      updateHpBars();
-    }
-
-    if (bossHp <= BOSS_PHASE3_HP && !bossPhase3Announced) {
-      bossPhase3Announced = true;
-      bossLaserWarnTimer = 34;
-      shakeTimer = 22;
-      playSfx('boom');
-      spawnShockwave(bossX, bossY, '#ef4444', 84);
-      spawnExplosion(bossX, bossY, '#f97316', 32, 4.8);
-      addPopup(bossX - 38, bossY - 58, '🔥 PHASE 3!', '#ff4d4d');
-      updateHpBars();
-    }
-
-    if (bossPhase >= 2) {
-      const warnFrames = bossPhase === 3 ? 34 : 48;
-      const laserChance = bossPhase === 3 ? 0.013 : 0.0065;
-      const laserRawDmg = bossPhase === 3 ? 34 : 24;
-
-      if (bossLaserWarnTimer > 0) {
-        bossLaserWarnTimer--;
-        if (bossLaserWarnTimer === 0) {
-          bossLaserBeamTimer = 18;
-          playSfx('cannon');
-          shakeTimer = bossPhase === 3 ? 14 : 10;
-          hellSquadCfg.forEach(s => {
-            if (s.hp <= 0) return;
-            const sar = ARMORS[s.hull][s.armorIdx];
-            const dmg = Math.max(10, Math.round(laserRawDmg * (1 - sar.dr)));
-            s.hp = Math.max(0, s.hp - dmg);
-            spawnExplosion(s.x, s.y, '#ff4d4d', 10, 2.8);
-            addPopup(s.x, s.y - 24, `⚡-${dmg}`, '#ff7b72');
-          });
-          updateHpBars();
-          if (getSquadTotalHp() <= 0) {
-            running = false;
-            document.getElementById('runBtn').textContent = 'Chạy thử';
-            finishMatch(false, 'THẤT BẠI — ĐỘI HÌNH BỊ QUÉT SẠCH', 'Trụ Boss hạ gục cả 3 khí tài.');
-          }
+  for (let b = 0; b < 3; b++) {
+    burstQueue.push({
+      delay: b * 4,
+      fn: () => {
+        playSfx('mg');
+        const spreadY = (Math.random() - 0.5) * 14;
+        const hitChance = Math.min(0.98, mg.acc + (u.accBonus || 0));
+        if (Math.random() > hitChance) {
+          shots.push({ x1: myX + 18, y1: myY + spreadY, x2: targetX + (Math.random()-0.5)*28, y2: targetY + (Math.random()-0.5)*28, col: mg.color, life: 6, thick: 2, isMg: true });
+          addPopup(targetX, targetY - 8, lang === 'en' ? 'MISS' : 'TRƯỢT', '#94a3b8');
+          return;
         }
-      } else if (bossLaserBeamTimer > 0) {
-        bossLaserBeamTimer--;
-      } else if (Math.random() < laserChance) {
-        bossLaserWarnTimer = warnFrames;
+        const rawMg = mg.minDmg + Math.random() * (mg.maxDmg - mg.minDmg);
+        const mult = getMatchupMultiplier(u.mode, targetMode, 'mg', myX, targetX);
+        const finalDmg = Math.max(8, Math.min(24, rawMg * mult));
+        shots.push({ x1: myX + 18, y1: myY + spreadY, x2: targetX, y2: targetY + spreadY * 0.4, col: mg.color, life: 7, thick: 2.5, isMg: true });
+        applyDamageToTarget('enemy', finalDmg, targetX, targetY + spreadY * 0.4, mg.color);
       }
-    }
+    });
+  }
+}
 
-    hellSquadCfg.forEach((s, idx) => {
-      if (s.hp <= 0) {
-        if (Math.random() < 0.12) spawnSmoke(s.x, s.y, 'rgba(113,113,122,0.5)', 4);
+function fireTankCannon(){
+  if (battleMode === 'endless' || hull !== 'tank') return;
+  if (jamTimer > 0) {
+    hudMsg = lang === 'en' ? `Barrel jammed! Wait ${(jamTimer/FPS).toFixed(1)}s.` : `Đang kẹt nòng! Đợi ${(jamTimer/FPS).toFixed(1)}s.`;
+    return;
+  }
+  if (cdCannon > 0) {
+    hudMsg = lang === 'en' ? `Cannon [Q] reloading (${(cdCannon/FPS).toFixed(1)}s).` : `Pháo [Q] đang hồi (${(cdCannon/FPS).toFixed(1)}s).`;
+    return;
+  }
+
+  const ts = getTankShotSpec(), u = getUnit();
+  cdCannon = Math.round(ts.cdSec * FPS);
+  heat = Math.min(5, heat + 1);
+  playSfx('cannon');
+  shakeTimer = Math.max(shakeTimer, 6);
+
+  if (Math.random() < ts.burstChance) {
+    jamTimer = 180;
+    playSfx('boom');
+    spawnExplosion(myX + 20, myY, '#f97316', 18, 3.6);
+    addPopup(myX + 16, myY - 16, lang === 'en' ? 'JAM! (3s)' : 'NỔ NÒNG! (3s)', '#fb923c');
+    applyDamageToTarget('player', 14, myX, myY, '#fb923c');
+    updateCooldownStrip();
+    return;
+  }
+
+  const targetX = battleMode === 'hell' ? bossX : enX;
+  const targetY = battleMode === 'hell' ? bossY : enY;
+  const targetMode = battleMode === 'hell' ? 'land' : getEnemyUnit().mode;
+
+  if (Math.random() > ts.acc) {
+    shots.push({ x1: myX + 22, y1: myY, x2: targetX, y2: targetY - 26, col: ts.color, life: 10, thick: ts.thick });
+    addPopup(targetX, targetY - 14, lang === 'en' ? 'MISS' : 'TRƯỢT', '#94a3b8');
+    updateCooldownStrip();
+    return;
+  }
+
+  const isCrit = Math.random() < ts.critRate;
+  const mult = getMatchupMultiplier(u.mode, targetMode, ts.ammoId, myX, targetX);
+  const dmg = isCrit ? Math.min(200, Math.round(ts.critDmg * mult)) : Math.min(50, Math.round(ts.dmg * mult));
+  shots.push({ x1: myX + 22, y1: myY, x2: targetX, y2: targetY, col: isCrit ? '#fde047' : ts.color, life: 11, thick: ts.thick + (isCrit ? 2 : 0) });
+  applyDamageToTarget('enemy', dmg, targetX, targetY, isCrit ? '#fde047' : ts.color);
+  updateCooldownStrip();
+}
+
+function fireSlotWeapon(slotIdx){
+  if (battleMode === 'endless') return;
+  if (hull !== 'plane' && hull !== 'naval') return;
+  if (cdSlots[slotIdx] > 0) {
+    hudMsg = lang === 'en' ? 'Weapon slot on cooldown.' : 'Khe vũ khí đang hồi.';
+    return;
+  }
+  const isNaval = hull === 'naval';
+  const w = isNaval ? NAVAL_MISSILES[nSlots[slotIdx]] : PLANE_WEAPONS[pSlots[slotIdx]];
+  const u = getUnit();
+  cdSlots[slotIdx] = Math.round(w.cdSec * FPS);
+  playSfx('missile');
+
+  const targetX = battleMode === 'hell' ? bossX : enX;
+  const targetY = battleMode === 'hell' ? bossY : enY;
+  const targetMode = battleMode === 'hell' ? 'land' : getEnemyUnit().mode;
+
+  if (Math.random() > Math.min(0.99, w.acc + (u.accBonus || 0))) {
+    addPopup(targetX, targetY - 14, lang === 'en' ? 'MISS' : 'TRƯỢT', '#94a3b8');
+    updateCooldownStrip();
+    return;
+  }
+
+  const mult = getMatchupMultiplier(u.mode, targetMode, isNaval ? 'apfsds' : 'he', myX, targetX);
+  const dmg = Math.max(10, Math.round(w.dmg * mult));
+  shots.push({ x1: myX + 16, y1: myY, x2: targetX, y2: targetY, col: w.color, life: 14, thick: isNaval ? 4.5 : 3.5 });
+  applyDamageToTarget('enemy', dmg, targetX, targetY, w.color);
+  updateCooldownStrip();
+}
+
+function handleTdCanvasClick(mx, my){
+  const coinWord = lang === 'en' ? 'coins' : 'xu';
+  for (let i = 0; i < TD_BUILD_SLOTS.length; i++) {
+    const s = TD_BUILD_SLOTS[i];
+    const dist = Math.hypot(mx - s.x, my - s.y);
+    if (dist <= 18) {
+      const existingIdx = tdPlacedTowers.findIndex(t => t.slotIdx === i);
+      if (tdToolMode === 'sell') {
+        if (existingIdx >= 0) {
+          const sold = tdPlacedTowers[existingIdx];
+          const refund = Math.max(1, Math.ceil(sold.costPaid * 0.5));
+          tdCoins += refund;
+          tdPlacedTowers.splice(existingIdx, 1);
+          playSfx('skill');
+          addPopup(s.x, s.y - 12, `+${refund} ${coinWord.toUpperCase()} (50%)`, '#4ade80');
+          hudMsg = lang === 'en'
+            ? `Sold ${ENDLESS_ROSTER[sold.rosterIdx].name}, refunded ${refund} coins.`
+            : `Đã bán ${ENDLESS_ROSTER[sold.rosterIdx].name}, nhận lại ${refund} xu.`;
+          updateHpBars();
+          updateCooldownStrip();
+        } else {
+          hudMsg = lang === 'en' ? 'No unit on this node to sell.' : 'Điểm này chưa có khí tài để bán.';
+        }
         return;
       }
-      if (s.hp < s.maxHp * 0.35 && Math.random() < 0.18) {
-        spawnSmoke(s.x, s.y - 8, 'rgba(39,39,42,0.7)', 4.5);
-      }
-      if (s.cdMain > 0) s.cdMain--;
-      const su = UNITS[s.hull][s.unitIdx];
-      s.x += su.spd * 0.65 * s.dir;
-      if (s.x > 315) s.dir = -1;
-      if (s.x < 70) s.dir = 1;
-      if (su.mode === 'air') {
-        s.y = (62 + idx * 14) + Math.sin(s.x * 0.025 + idx) * 12;
-        if (Math.random() < 0.35) spawnSmoke(s.x - 16, s.y - 10, 'rgba(226,232,240,0.22)', 2);
-      } else if (su.mode === 'surface') s.y = 256;
-      else if (su.mode === 'sub') s.y = 296 + Math.sin(s.x * 0.02) * 8;
-      else s.y = 235;
 
-      fireHellSquadUnit(s, idx);
-    });
-
-    bossFireAllThreeBarrels();
-  }
-
-  if (battleMode === 'test' && myHp > 0 && enHp > 0) {
-    const spd = u.spd;
-    if (keysHeld['arrowleft'] || keysHeld['a']) myX -= spd;
-    if (keysHeld['arrowright'] || keysHeld['d']) myX += spd;
-    if (u.mode === 'air' || u.mode === 'sub') {
-      if (keysHeld['arrowup'] || keysHeld['w']) myY -= spd;
-      if (keysHeld['arrowdown'] || keysHeld['s']) myY += spd;
-    }
-    clampMyPosition(u.mode);
-
-    if (autoFireTest) {
-      if (hull === 'tank') {
-        if (cdCannon === 0 && jamTimer === 0) fireTank();
-        else if (Math.random() < 0.08) emitSingleMGShot();
-      } else if (hull === 'plane') {
-        const rSlot = cdSlots.findIndex(v => v === 0);
-        if (rSlot !== -1 && jamTimer === 0) firePlaneSlot(rSlot);
-        else if (Math.random() < 0.08) emitSingleMGShot();
-      } else {
-        const rSlot = cdSlots.findIndex(v => v === 0);
-        if (rSlot !== -1 && jamTimer === 0) fireNavalSlot(rSlot);
-      }
-    }
-
-    if (eu.mode === 'air') enY = 92 + Math.cos(Date.now() * 0.002) * 24;
-    else if (eu.mode === 'sub') enY = 294 + Math.cos(Date.now() * 0.002) * 10;
-
-    enCd--;
-    if (enCd <= 0) {
-      enemyFire();
-      enCd = 55;
-    }
-  }
-
-  if (running && myHp > 0 && enHp > 0 && (battleMode === 'normal' || battleMode === 'sim')) {
-    if (myHp < myMaxHp * 0.35 && Math.random() < 0.2) {
-      spawnSmoke(myX, myY - 8, 'rgba(39,39,42,0.7)', 4.5);
-    }
-    const myTankShouldStand = battleMode === 'sim' && u.mode === 'land' && simTankMove === 'stand';
-    if (!myTankShouldStand) {
-      myX += u.spd * 0.72 * myRoamDir;
-      if (myX > 315) myRoamDir = -1;
-      if (myX < 75) myRoamDir = 1;
-    }
-    if (u.mode === 'air') myY = 92 + Math.sin(myX * 0.025) * 18;
-    else if (u.mode === 'surface') myY = 256 + Math.sin(myX * 0.02) * 2.5;
-    else if (u.mode === 'sub') myY = 294 + Math.sin(myX * 0.02) * 8;
-    else myY = 235;
-
-    if (battleMode === 'sim') {
-      if (u.mode === 'land') {
-        if (cdCannon === 0) fireTank();
-        else if (Math.random() < 0.14) emitSingleMGShot();
-      } else if (u.mode === 'air') {
-        const readySlot = cdSlots.findIndex(v => v === 0);
-        if (readySlot !== -1) firePlaneSlot(readySlot);
-        else if (Math.random() < 0.12) emitSingleMGShot();
-      } else {
-        const readySlot = cdSlots.findIndex(v => v === 0);
-        if (readySlot !== -1) fireNavalSlot(readySlot);
+      const chosen = ENDLESS_ROSTER[tdSelectedRosterIdx];
+      if (existingIdx >= 0) {
+        const prev = tdPlacedTowers[existingIdx];
+        const refund = Math.max(1, Math.ceil(prev.costPaid * 0.5));
+        if (tdCoins + refund < chosen.cost) {
+          hudMsg = lang === 'en'
+            ? `Not enough coins to swap for ${chosen.name} (needs ${chosen.cost}, 50% refund = +${refund}).`
+            : `Không đủ xu đổi sang ${chosen.name} (cần ${chosen.cost} xu, hoàn 50% chiếc cũ = +${refund} xu).`;
+          return;
+        }
+        tdCoins = tdCoins + refund - chosen.cost;
+        tdPlacedTowers[existingIdx] = {
+          slotIdx: i,
+          rosterIdx: tdSelectedRosterIdx,
+          costPaid: chosen.cost,
+          cd: 0,
+          stunTimer: 0,
+          x: s.x,
+          y: s.y
+        };
+        playSfx('skill');
+        addPopup(s.x, s.y - 12, `-${chosen.cost} ${coinWord.toUpperCase()}`, '#38bdf8');
+        updateHpBars();
+        updateCooldownStrip();
+        return;
       }
 
-      const enTankShouldStand = eu.mode === 'land' && simTankMove === 'stand';
-      if (!enTankShouldStand) {
-        enX += eu.spd * 0.65 * enRoamDir;
-        if (enX < 365) enRoamDir = 1;
-        if (enX > 590) enRoamDir = -1;
+      if (tdPlacedTowers.length >= TD_MAX_TOWERS) {
+        hudMsg = lang === 'en'
+          ? `Max ${TD_MAX_TOWERS} units reached! Sell a unit (50% refund) first.`
+          : `Đã đạt tối đa ${TD_MAX_TOWERS} khí tài! Hãy bấm Bán khí tài (hoàn 50% xu) nếu muốn đổi vị trí.`;
+        return;
       }
-      if (eu.mode === 'air') enY = 92 + Math.cos(enX * 0.025) * 18;
-      else if (eu.mode === 'surface') enY = 256 + Math.cos(enX * 0.02) * 2.5;
-      else if (eu.mode === 'sub') enY = 294 + Math.cos(enX * 0.02) * 8;
-      else enY = 235;
-    }
+      if (tdCoins < chosen.cost) {
+        hudMsg = lang === 'en'
+          ? `Not enough coins! ${chosen.name} costs ${chosen.cost} (have ${tdCoins}).`
+          : `Không đủ xu! ${chosen.name} cần ${chosen.cost} xu (hiện có ${tdCoins} xu).`;
+        return;
+      }
 
-    enCd--;
-    if (enCd <= 0) {
-      enemyFire();
-      enCd = battleMode === 'sim' ? 45 : 75;
+      tdCoins -= chosen.cost;
+      tdPlacedTowers.push({
+        slotIdx: i,
+        rosterIdx: tdSelectedRosterIdx,
+        costPaid: chosen.cost,
+        cd: 0,
+        stunTimer: 0,
+        x: s.x,
+        y: s.y
+      });
+      playSfx('skill');
+      addPopup(s.x, s.y - 12, `${chosen.name} -${chosen.cost}`, '#fde047');
+      hudMsg = lang === 'en'
+        ? `Placed ${chosen.name} (${tdPlacedTowers.length}/${TD_MAX_TOWERS}) — ${tdCoins} coins left.`
+        : `Đã đặt ${chosen.name} (${tdPlacedTowers.length}/${TD_MAX_TOWERS}) — còn ${tdCoins} xu.`;
+      updateHpBars();
+      updateCooldownStrip();
+      return;
     }
   }
+}
 
-  for (let i = shots.length - 1; i >= 0; i--) {
-    const p = shots[i];
-    if (p.traj === 'arc') {
-      p.vy += 0.055;
-    } else if (p.traj === 'homing') {
-      const ty = p.side === 'my'
-        ? (battleMode === 'hell' ? bossY : enY)
-        : (battleMode === 'hell' ? (hellSquadCfg[p.targetSquadIdx] && hellSquadCfg[p.targetSquadIdx].hp > 0 ? hellSquadCfg[p.targetSquadIdx].y : myY) : myY);
-      p.vy += Math.sign(ty - p.y) * 0.14;
-      p.vy = Math.max(-4.5, Math.min(4.5, p.vy));
+cv.addEventListener('mousemove', (e) => {
+  if (battleMode !== 'endless') { hoveredTdSlot = -1; return; }
+  const rect = cv.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (cv.width / rect.width);
+  const my = (e.clientY - rect.top) * (cv.height / rect.height);
+  hoveredTdSlot = -1;
+  for (let i = 0; i < TD_BUILD_SLOTS.length; i++) {
+    if (Math.hypot(mx - TD_BUILD_SLOTS[i].x, my - TD_BUILD_SLOTS[i].y) <= 18) {
+      hoveredTdSlot = i;
+      break;
     }
+  }
+});
 
-    p.x += p.vx;
-    p.y += p.vy;
+cv.addEventListener('click', (e) => {
+  if (battleMode !== 'endless' || matchSummary) return;
+  const rect = cv.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (cv.width / rect.width);
+  const my = (e.clientY - rect.top) * (cv.height / rect.height);
+  handleTdCanvasClick(mx, my);
+});
 
-    if (hitTerrainMound(p.x, p.y)) {
-      spawnExplosion(p.x, p.y, '#a16207', 6, 1.8);
-      addPopup(p.x - 10, p.y - 12, 'Ụ ĐẤT', '#d97706');
-      shots.splice(i, 1);
+function updateEndlessStep(){
+  if (matchSummary) return;
+
+  if (tdSpawnRemaining > 0) {
+    tdSpawnTimer--;
+    if (tdSpawnTimer <= 0) {
+      const plan = getWavePlan(tdWave);
+      const isLastAsBoss = plan.isBossWave && tdSpawnRemaining === 1;
+      tdEnemies.push(createEndlessEnemy(tdWave, isLastAsBoss));
+      tdSpawnRemaining--;
+      tdSpawnTimer = isLastAsBoss ? 90 : Math.max(24, 54 - Math.min(24, tdWave));
+    }
+  } else if (tdEnemies.length === 0) {
+    if (tdWave === 100) {
+      running = false;
+      finishMatch(true, t('td100WinTitle'), t('td100WinNote'));
+      return;
+    }
+    tdWave++;
+    const bonusCoins = tdWave % 25 === 0 ? 75 : 25;
+    tdCoins += bonusCoins;
+    const nextPlan = getWavePlan(tdWave);
+    tdSpawnRemaining = nextPlan.count;
+    tdSpawnTimer = 45;
+    addPopup(360, 52, `WAVE ${tdWave} (+${bonusCoins})`, '#38bdf8');
+  }
+
+  for (let i = tdEnemies.length - 1; i >= 0; i--) {
+    const en = tdEnemies[i];
+    if (en.stunTimer > 0) {
+      en.stunTimer--;
+      if (en.stunTimer % 12 === 0) spawnSmoke(en.x, en.y - 8, 'rgba(125,211,252,0.55)', 3);
       continue;
     }
 
-    if (p.isHeavyMissile && Math.random() < 0.72) {
-      spawnSmoke(p.x - p.vx * 0.5, p.y, 'rgba(226,232,240,0.48)', 3.2);
+    en.pathPos += en.spd;
+    const maxSeg = TD_WAYPOINTS.length - 1;
+    const segIdx = Math.min(maxSeg - 1, Math.floor(en.pathPos));
+    const tFrac = Math.max(0, Math.min(1, en.pathPos - segIdx));
+    const p1 = TD_WAYPOINTS[segIdx];
+    const p2 = TD_WAYPOINTS[segIdx + 1];
+    en.x = p1.x + (p2.x - p1.x) * tFrac;
+    en.y = p1.y + (p2.y - p1.y) * tFrac;
+
+    for (const tw of tdPlacedTowers) {
+      if (tw.stunTimer <= 0 && Math.hypot(tw.x - en.x, tw.y - en.y) <= (en.isBoss ? 86 : 58)) {
+        const triggerChance = en.isBoss ? 0.012 : 0.004;
+        if (Math.random() < triggerChance) {
+          tw.stunTimer = Math.round(en.stunSec * FPS);
+          addPopup(tw.x, tw.y - 16, `${lang === 'en' ? 'STUN' : 'KHỰNG'} ${en.stunSec}s!`, '#7dd3fc');
+          spawnShockwave(tw.x, tw.y, '#38bdf8', 28);
+        }
+      }
     }
 
-    if (p.side === 'my') {
-      if (battleMode === 'hell' && bossHp > 0) {
-        if (Math.abs(p.x - bossX) < 42 && Math.abs(p.y - bossY) < 46) {
-          const blockChance = p.isHeavyMissile ? 0.05 : 0.12;
-          if (Math.random() < blockChance) {
-            playSfx('block');
-            spawnExplosion(p.x, p.y, '#79c0ff', 7, 2.2);
-            addPopup(bossX - 18, bossY - 36, 'BOSS CHẶN!', '#79c0ff');
-          } else {
-            const reduced = Math.max(6, Math.round(p.dmg * 0.85));
-            bossHp = Math.max(0, bossHp - reduced);
-            if (typeof p.attackerSquadIdx === 'number' && hellSquadCfg[p.attackerSquadIdx]) {
-              hellSquadCfg[p.attackerSquadIdx].dmgDealt += reduced;
-            }
-            if (p.isHeavyMissile) spawnShockwave(p.x, p.y, p.color, 34);
-            spawnExplosion(p.x, p.y, p.color, p.isHeavyMissile ? 14 : 8, 2.8);
-            addPopup(bossX - 20, bossY - 34, `${p.isCrit?'CHÍ MẠNG ':''}-${reduced}`, '#f2cc60');
-            updateHpBars();
-            if (bossHp <= 0) {
-              shakeTimer = 20;
-              playSfx('boom');
-              spawnShockwave(bossX, bossY, '#ff7b72', 72);
-              spawnExplosion(bossX, bossY, '#ff7b72', 32, 4.8);
-              running = false;
-              document.getElementById('runBtn').textContent = 'Chạy thử';
-              finishMatch(true, 'CHIẾN THẮNG — HẠ GỤC BOSS 50000 HP!', 'Đội 3 khí tài đã phá hủy Trụ Boss Địa Ngục.');
-            }
-          }
-          shots.splice(i, 1);
-          continue;
-        }
-      } else if (enHp > 0) {
-        if (Math.abs(p.x - enX) < 36 && Math.abs(p.y - enY) < 30) {
-          const enBlock = battleMode === 'normal' ? 0.15 : ear.block;
-          const enDr = battleMode === 'normal' ? 0.25 : ear.dr;
-          const blockChance = p.isHeavyMissile ? Math.max(0.03, enBlock * 0.35) : enBlock;
-          const drFactor = p.isHeavyMissile ? Math.min(0.95, 1 - enDr * 0.5) : (1 - enDr);
-          if (Math.random() < blockChance) {
-            playSfx('block');
-            spawnExplosion(p.x, p.y, '#79c0ff', 7, 2.2);
-            addPopup(enX - 10, enY - 26, 'ĐÁNH CHẶN!', '#79c0ff');
-          } else {
-            const reduced = Math.max(5, Math.round(p.dmg * drFactor));
-            enHp = Math.max(0, enHp - reduced);
-            if (p.isHeavyMissile) spawnShockwave(p.x, p.y, p.color, 32);
-            spawnExplosion(p.x, p.y, p.color, p.isHeavyMissile ? 14 : 8, 2.8);
-            const label = p.isHeavyMissile ? `TÊN LỬA -${reduced}` : `${p.isCrit?'CHÍ MẠNG ':''}-${reduced}`;
-            addPopup(enX - 14, enY - 28, label, (p.isCrit || p.isHeavyMissile) ? '#f2cc60' : '#ff7b72');
-            updateHpBars();
-            if (enHp <= 0) {
-              shakeTimer = 18;
-              playSfx('boom');
-              spawnShockwave(enX, enY, '#ff7b72', 60);
-              spawnExplosion(enX, enY, '#ff7b72', 26, 4.2);
-              running = false;
-              document.getElementById('runBtn').textContent = 'Chạy thử';
-              finishMatch(true, 'CHIẾN THẮNG!', `Đã hạ gục ${getEnemyName()}.`);
-            }
-          }
-          shots.splice(i, 1);
-          continue;
-        }
-      }
-    } else if (p.side === 'en') {
-      if (battleMode === 'hell') {
-        for (let k = 0; k < hellSquadCfg.length; k++) {
-          const s = hellSquadCfg[k];
-          if (s.hp <= 0) continue;
-          if (Math.abs(p.x - s.x) < 28 && Math.abs(p.y - s.y) < 22) {
-            const sar = ARMORS[s.hull][s.armorIdx];
-            if (Math.random() < sar.block) {
-              playSfx('block');
-              spawnExplosion(p.x, p.y, '#3fb950', 7, 2.0);
-              addPopup(s.x, s.y - 22, 'CHẶN!', '#3fb950');
-            } else {
-              const reduced = Math.max(4, Math.round(p.dmg * (1 - sar.dr)));
-              s.hp = Math.max(0, s.hp - reduced);
-              if (p.isHeavyMissile) spawnShockwave(p.x, p.y, '#ff7b72', 26);
-              spawnExplosion(p.x, p.y, '#ff7b72', 9, 2.5);
-              addPopup(s.x, s.y - 22, `-${reduced}`, '#ff7b72');
-              updateHpBars();
-              if (getSquadTotalHp() <= 0) {
-                shakeTimer = 18;
-                playSfx('boom');
-                running = false;
-                document.getElementById('runBtn').textContent = 'Chạy thử';
-                finishMatch(false, 'THẤT BẠI — ĐỘI HÌNH BỊ HẠ GỤC', 'Cả 3 khí tài đã hết máu trước Trụ Boss.');
-              }
-            }
-            shots.splice(i, 1);
-            break;
-          }
-        }
-        continue;
-      } else if (myHp > 0) {
-        if (Math.abs(p.x - myX) < 30 && Math.abs(p.y - myY) < 24) {
-          const skillActive = activeSkillTimer > 0;
-          const effBlock = skillActive ? Math.min(0.85, ar.block + 0.45) : ar.block;
-          if (Math.random() < effBlock) {
-            playSfx('block');
-            spawnExplosion(p.x, p.y, '#38bdf8', 8, 2.2);
-            addPopup(myX, myY - 26, skillActive ? 'KỸ NĂNG CHẶN!' : 'GIÁP CHẶN!', '#38bdf8');
-          } else {
-            const skillDr = skillActive ? 0.5 : 0;
-            const reduced = Math.max(3, Math.round(p.dmg * (1 - Math.min(0.8, ar.dr + skillDr))));
-            myHp = Math.max(0, myHp - reduced);
-            if (p.isHeavyMissile) spawnShockwave(p.x, p.y, '#ff7b72', 28);
-            spawnExplosion(p.x, p.y, '#ff7b72', 10, 2.6);
-            addPopup(myX, myY - 26, `-${reduced} HP`, '#ff7b72');
-            updateHpBars();
-            if (myHp <= 0) {
-              shakeTimer = 18;
-              playSfx('boom');
-              spawnShockwave(myX, myY, '#ff7b72', 52);
-              spawnExplosion(myX, myY, '#ff7b72', 24, 4.0);
-              running = false;
-              document.getElementById('runBtn').textContent = 'Chạy thử';
-              finishMatch(false, 'THẤT BẠI — KHÍ TÀI HẾT MÁU', `Đã bị ${getEnemyName()} hạ gục.`);
-            }
-          }
-          shots.splice(i, 1);
-          continue;
-        }
+    if (en.pathPos >= maxSeg) {
+      tdEnemies.splice(i, 1);
+      tdBaseHp = Math.max(0, tdBaseHp - TD_BREACH_DMG);
+      shakeTimer = 14;
+      playSfx('boom');
+      spawnExplosion(96, 145, '#ef4444', 18, 3.8);
+      addPopup(96, 122, `-${TD_BREACH_DMG} HP`, '#f87171');
+      updateHpBars();
+      if (tdBaseHp <= 0) {
+        running = false;
+        const failNote = lang === 'en'
+          ? `Base fell at Wave ${tdWave} (${tdKills} enemies defeated).`
+          : `Căn cứ 100 HP bị đánh sập ở Wave ${tdWave} (đã hạ ${tdKills} địch).`;
+        finishMatch(false, t('tdLoseTitle'), failNote);
+        return;
       }
     }
-    if (p.x < -30 || p.x > cv.width + 30 || p.y < 0 || p.y > cv.height) shots.splice(i, 1);
   }
 
+  for (const tw of tdPlacedTowers) {
+    if (tw.stunTimer > 0) {
+      tw.stunTimer--;
+      continue;
+    }
+    if (tw.cd > 0) {
+      tw.cd--;
+      continue;
+    }
+    const spec = ENDLESS_ROSTER[tw.rosterIdx];
+    let bestTarget = null;
+    let bestProgress = -1;
+    for (const en of tdEnemies) {
+      if (en.hp > 0 && Math.hypot(en.x - tw.x, en.y - tw.y) <= spec.range) {
+        if (en.pathPos > bestProgress) {
+          bestProgress = en.pathPos;
+          bestTarget = en;
+        }
+      }
+    }
+    if (bestTarget) {
+      tw.cd = Math.round(spec.cdSec * FPS);
+      playSfx(spec.kind === 'naval' ? 'missile' : (spec.kind === 'plane' ? 'mg' : 'cannon'));
+      tdProjectiles.push({
+        x: tw.x,
+        y: tw.y,
+        targetEnemy: bestTarget,
+        dmg: spec.dmg,
+        color: spec.color,
+        heavy: spec.kind === 'naval' || spec.kind === 'plane'
+      });
+    }
+  }
+
+  for (let i = tdProjectiles.length - 1; i >= 0; i--) {
+    const pr = tdProjectiles[i];
+    const tgt = pr.targetEnemy;
+    if (!tgt || tgt.hp <= 0 || !tdEnemies.includes(tgt)) {
+      tdProjectiles.splice(i, 1);
+      continue;
+    }
+    const dx = tgt.x - pr.x;
+    const dy = tgt.y - pr.y;
+    const dist = Math.hypot(dx, dy);
+    const spd = pr.heavy ? 8.2 : 6.8;
+    if (dist <= spd + 6) {
+      tgt.hp -= pr.dmg;
+      addPopup(tgt.x, tgt.y - 12, `-${pr.dmg}`, pr.color);
+      spawnExplosion(tgt.x, tgt.y, pr.color, pr.heavy ? 8 : 5, 2.2);
+      tdProjectiles.splice(i, 1);
+      if (tgt.hp <= 0) {
+        const idxEn = tdEnemies.indexOf(tgt);
+        if (idxEn >= 0) tdEnemies.splice(idxEn, 1);
+        tdKills++;
+        tdCoins += tgt.reward;
+        playSfx(tgt.isBoss ? 'boom' : 'mg');
+        spawnExplosion(tgt.x, tgt.y, tgt.color, tgt.isBoss ? 28 : 12, tgt.isBoss ? 4.4 : 2.8);
+        addPopup(tgt.x, tgt.y - 22, `+${tgt.reward}`, '#fde047');
+        updateHpBars();
+      }
+    } else {
+      pr.x += (dx / dist) * spd;
+      pr.y += (dy / dist) * spd;
+    }
+  }
+
+  updateCooldownStrip();
+}
+
+function step(){
+  for (let i = burstQueue.length - 1; i >= 0; i--) {
+    burstQueue[i].delay--;
+    if (burstQueue[i].delay <= 0) {
+      const item = burstQueue[i];
+      burstQueue.splice(i, 1);
+      item.fn();
+    }
+  }
+
+  if (shakeTimer > 0) shakeTimer--;
+
   for (let i = shockwaves.length - 1; i >= 0; i--) {
-    const sw = shockwaves[i];
-    sw.r += (sw.maxR - sw.r) * 0.22 + 1.2;
-    sw.life--;
-    if (sw.life <= 0) shockwaves.splice(i, 1);
+    shockwaves[i].r += (shockwaves[i].maxR - shockwaves[i].r) * 0.22;
+    shockwaves[i].life--;
+    if (shockwaves[i].life <= 0) shockwaves.splice(i, 1);
   }
 
   for (let i = particles.length - 1; i >= 0; i--) {
-    const pt = particles[i];
-    pt.x += pt.vx;
-    pt.y += pt.vy;
-    if (pt.kind === 'smoke') pt.r += 0.08;
-    pt.life--;
-    if (pt.life <= 0) particles.splice(i, 1);
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.kind === 'smoke') p.r += 0.12;
+    p.life--;
+    if (p.life <= 0) particles.splice(i, 1);
+  }
+
+  for (let i = shots.length - 1; i >= 0; i--) {
+    shots[i].life--;
+    if (shots[i].life <= 0) shots.splice(i, 1);
   }
 
   for (let i = popups.length - 1; i >= 0; i--) {
-    popups[i].y -= 0.7;
+    popups[i].y -= 0.65;
     popups[i].life--;
     if (popups[i].life <= 0) popups.splice(i, 1);
   }
 
-  updateCooldownUI();
-  document.getElementById('hud').textContent = `${hudMsg} | Nhiệt nòng: ${heat}/4 | Tốc độ: ${speedMult}x`;
-}
-
-function tick(){
-  for (let s = 0; s < speedMult; s++) {
-    stepSimulation();
+  if (battleMode === 'endless') {
+    if (running) updateEndlessStep();
+    return;
   }
-}
 
-function drawMiniHpBar(x, y, cur, max, isEnemy){
-  if (max <= 0) return;
-  const pct = Math.max(0, Math.min(1, cur / max));
-  const w = 44, h = 5;
-  ctx.fillStyle = 'rgba(15,23,42,0.85)';
-  ctx.fillRect(x - w / 2, y, w, h);
-  ctx.fillStyle = cur <= 0 ? '#71717a' : (isEnemy ? '#f87171' : (pct < 0.35 ? '#f59e0b' : '#22c55e'));
-  ctx.fillRect(x - w / 2, y, w * pct, h);
-}
+  if (!running || matchSummary) return;
 
-function drawTerrainMounds(){
-  for (const m of TERRAIN_MOUNDS) {
-    ctx.fillStyle = '#4d7c0f';
-    ctx.beginPath();
-    ctx.ellipse(m.x, m.y, m.rx, m.ry, 0, Math.PI, 0);
-    ctx.fill();
-    ctx.strokeStyle = '#65a30d';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
+  if (cdCannon > 0) cdCannon--;
+  if (jamTimer > 0) jamTimer--;
+  if (cdSkill > 0) cdSkill--;
+  if (activeSkillTimer > 0) {
+    activeSkillTimer--;
+    if (activeSkillTimer === 0) skillType = '';
   }
-}
+  for (let i = 0; i < 3; i++) if (cdSlots[i] > 0) cdSlots[i]--;
 
-function drawSeaWaves(phase){
-  const isRough = phase >= 2;
-  ctx.save();
-  ctx.strokeStyle = phase === 3 ? 'rgba(251,146,60,0.52)' : (isRough ? 'rgba(125,211,252,0.42)' : 'rgba(56,189,248,0.22)');
-  ctx.lineWidth = phase === 3 ? 2.2 : (isRough ? 1.8 : 1.2);
-  const t = Date.now() * (phase === 3 ? 0.012 : (isRough ? 0.008 : 0.004));
-  for (let row = 0; row < 2; row++) {
-    const baseY = 266 + row * 16;
-    ctx.beginPath();
-    for (let x = 0; x <= cv.width; x += 24) {
-      const wy = baseY + Math.sin(x * 0.04 + t + row) * (phase === 3 ? 5.0 : (isRough ? 3.5 : 1.5));
-      if (x === 0) ctx.moveTo(x, wy);
-      else ctx.lineTo(x, wy);
+  const u = getUnit();
+  if (keysHeld['ArrowLeft'] || keysHeld['KeyA']) myX = Math.max(45, myX - u.spd);
+  if (keysHeld['ArrowRight'] || keysHeld['KeyD']) myX = Math.min(430, myX + u.spd);
+  if (keysHeld['ArrowUp'] || keysHeld['KeyW']) myY = Math.max(42, myY - u.spd * 0.85);
+  if (keysHeld['ArrowDown'] || keysHeld['KeyS']) myY = Math.min(315, myY + u.spd * 0.85);
+
+  if (battleMode === 'sim') {
+    if (hull === 'tank' && simTankMove === 'roam') {
+      myX += myRoamDir * u.spd * 0.65;
+      if (myX > 360) myRoamDir = -1;
+      if (myX < 85) myRoamDir = 1;
+    } else if (hull === 'plane' || hull === 'naval') {
+      myX += myRoamDir * u.spd * 0.55;
+      if (myX > 350) myRoamDir = -1;
+      if (myX < 85) myRoamDir = 1;
     }
-    ctx.stroke();
+    const eu = getEnemyUnit();
+    enX += enRoamDir * eu.spd * 0.5;
+    if (enX < 395) enRoamDir = 1;
+    if (enX > 635) enRoamDir = -1;
   }
+
+  if (battleMode === 'hell') {
+    const phase = getBossPhase();
+    const rateBoost = phase === 3 ? 1.55 : (phase === 2 ? 1.25 : 1.0);
+
+    if (bossLaserWarnTimer > 0) {
+      bossLaserWarnTimer--;
+      if (bossLaserWarnTimer === 0) {
+        bossLaserBeamTimer = 18;
+        playSfx('boom');
+        shakeTimer = 14;
+        hellSquadCfg.forEach((s, idx) => {
+          if (s.hp > 0 && Math.abs(s.y - bossY) < 95) {
+            applyDamageToTarget(idx, phase === 3 ? 28 : 20, s.x, s.y, '#f87171');
+          }
+        });
+      }
+    }
+    if (bossLaserBeamTimer > 0) bossLaserBeamTimer--;
+
+    for (let b = 0; b < 3; b++) {
+      bossBarrelCd[b]--;
+      if (bossBarrelCd[b] <= 0) {
+        const alive = hellSquadCfg.map((s, idx) => ({ s, idx })).filter(x => x.s.hp > 0);
+        if (alive.length > 0) {
+          const pick = alive[(bossAttackCycle + b) % alive.length];
+          bossAttackCycle++;
+          const baseCd = (b === 0 ? 78 : (b === 1 ? 105 : 135)) / rateBoost;
+          bossBarrelCd[b] = Math.max(24, Math.round(baseCd));
+          const barrelY = bossY - 26 + b * 26;
+          const isHeavy = b === 2 || phase === 3;
+          const dmg = isHeavy ? (phase === 3 ? 24 : 18) : (phase === 2 ? 15 : 12);
+          playSfx(isHeavy ? 'missile' : 'cannon');
+          shots.push({
+            x1: bossX - 24,
+            y1: barrelY,
+            x2: pick.s.x,
+            y2: pick.s.y,
+            col: isHeavy ? '#f43f5e' : '#fb923c',
+            life: 11,
+            thick: isHeavy ? 4 : 2.5
+          });
+          applyDamageToTarget(pick.idx, dmg, pick.s.x, pick.s.y, '#fb7185');
+        }
+      }
+    }
+
+    if (phase >= 2 && bossLaserWarnTimer === 0 && bossLaserBeamTimer === 0 && Math.random() < (phase === 3 ? 0.012 : 0.006)) {
+      bossLaserWarnTimer = 45;
+      addPopup(bossX - 40, bossY - 36, '⚠️ LASER WARNING!', '#f87171');
+    }
+
+    hellSquadCfg.forEach((slot, idx) => {
+      if (slot.hp <= 0) return;
+      const su = UNITS[slot.hull][slot.unitIdx];
+      if (su.mode === 'air') {
+        slot.x += slot.dir * su.spd * 0.65;
+        if (slot.x > 380) slot.dir = -1;
+        if (slot.x < 85) slot.dir = 1;
+      } else if (su.mode === 'surface' || su.mode === 'sub') {
+        slot.x += slot.dir * su.spd * 0.45;
+        if (slot.x > 340) slot.dir = -1;
+        if (slot.x < 85) slot.dir = 1;
+      }
+
+      slot.cdMain--;
+      if (slot.cdMain <= 0) {
+        if (slot.hull === 'naval') {
+          const m = NAVAL_MISSILES[slot.wepIdx] || NAVAL_MISSILES[0];
+          slot.cdMain = Math.round(m.cdSec * FPS);
+          playSfx('missile');
+          shots.push({ x1: slot.x + 18, y1: slot.y, x2: bossX, y2: bossY, col: m.color, life: 12, thick: 3.5 });
+          applyDamageToTarget('enemy', m.dmg, bossX, bossY, m.color, idx);
+        } else if (slot.hull === 'plane') {
+          const w = PLANE_WEAPONS[slot.wepIdx] || PLANE_WEAPONS[0];
+          slot.cdMain = Math.round(w.cdSec * FPS);
+          playSfx('missile');
+          shots.push({ x1: slot.x + 18, y1: slot.y, x2: bossX, y2: bossY, col: w.color, life: 11, thick: 3 });
+          applyDamageToTarget('enemy', w.dmg, bossX, bossY, w.color, idx);
+        } else {
+          const c = CANNONS[slot.wepIdx] || CANNONS[0];
+          slot.cdMain = Math.round(c.cdSec * FPS);
+          playSfx('cannon');
+          shots.push({ x1: slot.x + 22, y1: slot.y, x2: bossX, y2: bossY, col: '#facc15', life: 10, thick: 3.5 });
+          applyDamageToTarget('enemy', c.baseDmg + (su.dmgBonus || 0), bossX, bossY, '#fde047', idx);
+        }
+      }
+    });
+
+    updateCooldownStrip();
+    return;
+  }
+
+  enCdCannon--;
+  if (enCdCannon <= 0) {
+    enCdCannon = battleMode === 'normal' ? 95 : 82;
+    playSfx('cannon');
+    const enDmg = battleMode === 'normal' ? 14 : (12 + Math.floor(Math.random() * 8));
+    shots.push({ x1: enX - 20, y1: enY, x2: myX, y2: myY, col: '#fb923c', life: 10, thick: 3.5 });
+    applyDamageToTarget('player', enDmg, myX, myY, '#fb923c');
+  }
+
+  if (battleMode !== 'normal') {
+    const eu = getEnemyUnit();
+    if (eu.mode === 'surface' || eu.mode === 'sub' || eu.mode === 'air') {
+      enCdHeavy--;
+      if (enCdHeavy <= 0) {
+        enCdHeavy = 180;
+        playSfx('missile');
+        shots.push({ x1: enX - 20, y1: enY, x2: myX, y2: myY, col: '#f43f5e', life: 13, thick: 4 });
+        applyDamageToTarget('player', 35, myX, myY, '#f43f5e');
+      }
+    }
+  }
+
+  if (autoFireTest && battleMode === 'test') {
+    if (hull === 'tank') {
+      if (cdCannon <= 0 && jamTimer <= 0) fireTankCannon();
+      if (Math.random() < 0.08) fireMachineGun();
+    } else {
+      for (let s = 0; s < 3; s++) if (cdSlots[s] <= 0) fireSlotWeapon(s);
+      if (hull === 'plane' && Math.random() < 0.08) fireMachineGun();
+    }
+  }
+
+  updateCooldownStrip();
+}
+
+function drawTankShape(x, y, dir, lenScale, bodyColor, accent, cannonLen, cannonThick, isHeavy){
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(dir * lenScale, 1);
+
+  ctx.fillStyle = 'rgba(0,0,0,0.38)';
+  ctx.beginPath();
+  ctx.ellipse(0, 17, 29, 6.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#181c22';
+  ctx.beginPath();
+  ctx.roundRect(-27, 4, 54, 12, 5);
+  ctx.fill();
+
+  ctx.fillStyle = '#475569';
+  for (let wx = -20; wx <= 20; wx += 8) {
+    ctx.beginPath();
+    ctx.arc(wx, 10, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.fillStyle = bodyColor;
+  ctx.beginPath();
+  ctx.moveTo(-25, 5);
+  ctx.lineTo(23, 5);
+  ctx.lineTo(29, -2);
+  ctx.lineTo(18, -6);
+  ctx.lineTo(-23, -6);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  ctx.fillStyle = bodyColor;
+  ctx.beginPath();
+  ctx.roundRect(-13, -16, 25, 11, 4);
+  ctx.fill();
+  ctx.stroke();
+
+  const cLen = cannonLen || (isHeavy ? 42 : 32);
+  const cThick = cannonThick || (isHeavy ? 6 : 4.5);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillRect(10, -12 - cThick / 2, cLen, cThick);
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillRect(10 + cLen - 5, -12 - cThick / 2 - 1, 5, cThick + 2);
+
   ctx.restore();
 }
 
-function drawTankShape(x, y, unit, armor, isEnemy, isAlive){
-  const dir = isEnemy ? -1 : 1;
-  const sc = unit.lenScale || 1;
-  const trackH = unit.shape === 'maus' ? 14 : 11;
-  const hullCol = !isAlive ? '#52525b' : (isEnemy ? '#991b1b' : unit.bodyColor);
-  const trimCol = !isAlive ? '#3f3f46' : (isEnemy ? '#f87171' : armor.accent);
+function drawPlaneShape(x, y, dir, lenScale, bodyColor, accent){
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(dir * lenScale, 1);
 
-  ctx.fillStyle = '#18181b';
+  ctx.fillStyle = 'rgba(2,6,23,0.32)';
   ctx.beginPath();
-  ctx.roundRect(x - 27 * sc, y + 4, 54 * sc, trackH, 5);
+  ctx.ellipse(0, 34, 24, 5, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = '#52525b';
-  for (let i = -20; i <= 20; i += 10) {
-    ctx.beginPath(); ctx.arc(x + i * sc, y + 4 + trackH / 2, 2.5, 0, Math.PI * 2); ctx.fill();
-  }
 
-  if (unit.shape === 't90m' || unit.shape === 'type99a' || unit.shape === 't72b') {
-    ctx.fillStyle = trimCol;
-    for (let gx = -18; gx <= 16; gx += 8) {
-      ctx.fillRect(x + gx * sc - 2.5, y - 7, 5, 3);
-    }
-  }
-
-  ctx.fillStyle = hullCol;
+  ctx.fillStyle = bodyColor;
   ctx.beginPath();
-  if (unit.shape === 't3485' || unit.shape === 'is2') {
-    ctx.moveTo(x - 26 * sc, y + 5);
-    ctx.lineTo(x - 24 * sc, y - 5);
-    ctx.lineTo(x + 12 * sc, y - 5);
-    ctx.lineTo(x + 29 * sc, y + 4);
-    ctx.lineTo(x + 24 * sc, y + 5);
-  } else if (unit.shape === 'is3') {
-    ctx.moveTo(x - 27 * sc, y + 5);
-    ctx.lineTo(x - 24 * sc, y - 5);
-    ctx.lineTo(x + 16 * sc, y - 5);
-    ctx.lineTo(x + 31 * sc, y);
-    ctx.lineTo(x + 17 * sc, y + 5);
-  } else if (unit.shape === 'maus') {
-    ctx.moveTo(x - 29 * sc, y + 5);
-    ctx.lineTo(x - 29 * sc, y - 9);
-    ctx.lineTo(x + 29 * sc, y - 9);
-    ctx.lineTo(x + 29 * sc, y + 5);
-  } else if (unit.shape === 'tiger1') {
-    ctx.moveTo(x - 28 * sc, y + 5);
-    ctx.lineTo(x - 28 * sc, y - 7);
-    ctx.lineTo(x + 27 * sc, y - 7);
-    ctx.lineTo(x + 27 * sc, y + 5);
-  } else {
-    ctx.moveTo(x - 26 * sc, y + 5);
-    ctx.lineTo(x - 24 * sc, y - 6);
-    ctx.lineTo(x + 22 * sc, y - 6);
-    ctx.lineTo(x + 29 * sc, y + 2);
-    ctx.lineTo(x + 25 * sc, y + 5);
-  }
-  ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = trimCol; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.moveTo(-6, -2);
+  ctx.lineTo(-18, -22);
+  ctx.lineTo(-5, -20);
+  ctx.lineTo(6, -2);
+  ctx.closePath();
+  ctx.fill();
 
-  ctx.fillStyle = hullCol;
   ctx.beginPath();
-  if (unit.shape === 'abrams') {
-    ctx.moveTo(x - 19 * sc, y - 6);
-    ctx.lineTo(x - 18 * sc, y - 18);
-    ctx.lineTo(x + 11 * sc, y - 18);
-    ctx.lineTo(x + 21 * sc, y - 11);
-    ctx.lineTo(x + 15 * sc, y - 6);
-  } else if (unit.shape === 'leopard2a8') {
-    ctx.moveTo(x - 17 * sc, y - 6);
-    ctx.lineTo(x - 14 * sc, y - 18);
-    ctx.lineTo(x + 10 * sc, y - 18);
-    ctx.lineTo(x + 22 * sc, y - 12);
-    ctx.lineTo(x + 14 * sc, y - 6);
-  } else if (unit.shape === 'k2panther') {
-    ctx.moveTo(x - 16 * sc, y - 6);
-    ctx.lineTo(x - 11 * sc, y - 18);
-    ctx.lineTo(x + 8 * sc, y - 18);
-    ctx.lineTo(x + 18 * sc, y - 11);
-    ctx.lineTo(x + 13 * sc, y - 6);
-  } else if (unit.shape === 'type99a') {
-    ctx.moveTo(x - 16 * sc, y - 6);
-    ctx.lineTo(x - 12 * sc, y - 19);
-    ctx.lineTo(x + 9 * sc, y - 19);
-    ctx.lineTo(x + 19 * sc, y - 10);
-    ctx.lineTo(x + 13 * sc, y - 6);
-  } else if (unit.shape === 'is3') {
-    ctx.moveTo(x - 16 * sc, y - 5);
-    ctx.arc(x, y - 11, 13 * sc, Math.PI, 0);
-    ctx.lineTo(x + 15 * sc, y - 5);
-  } else if (unit.shape === 'is2') {
-    ctx.moveTo(x - 16 * sc, y - 5);
-    ctx.lineTo(x - 13 * sc, y - 18);
-    ctx.lineTo(x + 11 * sc, y - 18);
-    ctx.lineTo(x + 16 * sc, y - 11);
-    ctx.lineTo(x + 14 * sc, y - 5);
-  } else if (unit.shape === 'maus') {
-    ctx.moveTo(x - 19 * sc, y - 9);
-    ctx.lineTo(x - 19 * sc, y - 24);
-    ctx.lineTo(x + 19 * sc, y - 24);
-    ctx.lineTo(x + 19 * sc, y - 9);
-  } else if (unit.shape === 't90m' || unit.shape === 't72b' || unit.shape === 't3485') {
-    ctx.moveTo(x - 15 * sc, y - 6);
-    ctx.arc(x, y - 12, 11.5 * sc, Math.PI, 0);
-    ctx.lineTo(x + 13 * sc, y - 6);
-  } else if (unit.shape === 'tiger1') {
-    ctx.moveTo(x - 17 * sc, y - 7);
-    ctx.lineTo(x - 17 * sc, y - 18);
-    ctx.lineTo(x + 16 * sc, y - 18);
-    ctx.lineTo(x + 16 * sc, y - 7);
-  } else if (unit.shape === 'sherman') {
-    ctx.moveTo(x - 14 * sc, y - 6);
-    ctx.arc(x, y - 13, 10.5 * sc, Math.PI, 0);
-    ctx.lineTo(x + 12 * sc, y - 6);
-  } else {
-    ctx.moveTo(x - 15 * sc, y - 6);
-    ctx.lineTo(x - 10 * sc, y - 18);
-    ctx.lineTo(x + 9 * sc, y - 18);
-    ctx.lineTo(x + 15 * sc, y - 10);
-    ctx.lineTo(x + 13 * sc, y - 6);
-  }
-  ctx.closePath(); ctx.fill();
+  ctx.moveTo(-4, 2);
+  ctx.lineTo(-16, 20);
+  ctx.lineTo(-4, 18);
+  ctx.lineTo(7, 2);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(-26, 0);
+  ctx.lineTo(14, -5);
+  ctx.lineTo(29, 0);
+  ctx.lineTo(14, 5);
+  ctx.lineTo(-26, 4);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 1.4;
   ctx.stroke();
 
-  if (unit.shape === 't90m' || unit.shape === 't72b') {
-    ctx.fillStyle = trimCol;
-    ctx.fillRect(x - 3 * sc, y - 21, 7 * sc, 3);
-  }
-
-  const c = CANNONS[cannonIdx];
-  const bLen = c.len * sc;
-  const bx = dir === 1 ? x + 13 * sc : x - 13 * sc - bLen;
-  const by = y - 13 - c.thick / 2;
-  ctx.fillStyle = (!isEnemy && jamTimer > 0) ? '#ef4444' : '#e2e8f0';
-  ctx.fillRect(bx, by, bLen, c.thick);
-  ctx.fillStyle = trimCol;
-  ctx.fillRect(dir === 1 ? bx + bLen - 4 : bx, by - 1, 4, c.thick + 2);
-}
-
-function drawPlaneShape(x, y, unit, armor, isEnemy, isAlive){
-  const dir = isEnemy ? -1 : 1;
-  const sc = unit.lenScale || 1;
-  const col = !isAlive ? '#52525b' : (isEnemy ? '#dc2626' : unit.bodyColor);
-  const acc = !isAlive ? '#71717a' : (isEnemy ? '#fca5a5' : armor.accent);
-
-  ctx.fillStyle = col;
-  ctx.strokeStyle = acc; ctx.lineWidth = 1.4;
-
-  if (unit.shape === 'b2spirit') {
-    ctx.beginPath();
-    ctx.moveTo(x + 28 * sc * dir, y);
-    ctx.lineTo(x - 14 * sc * dir, y - 26 * sc);
-    ctx.lineTo(x - 9 * sc * dir, y - 11 * sc);
-    ctx.lineTo(x - 21 * sc * dir, y - 15 * sc);
-    ctx.lineTo(x - 15 * sc * dir, y);
-    ctx.lineTo(x - 21 * sc * dir, y + 15 * sc);
-    ctx.lineTo(x - 9 * sc * dir, y + 11 * sc);
-    ctx.lineTo(x - 14 * sc * dir, y + 26 * sc);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = acc;
-    ctx.beginPath();
-    ctx.moveTo(x + 10 * sc * dir, y);
-    ctx.lineTo(x - 12 * sc * dir, y - 14 * sc);
-    ctx.moveTo(x + 10 * sc * dir, y);
-    ctx.lineTo(x - 12 * sc * dir, y + 14 * sc);
-    ctx.stroke();
-  } else if (unit.shape === 'h20') {
-    ctx.beginPath();
-    ctx.moveTo(x + 27 * sc * dir, y);
-    ctx.lineTo(x - 15 * sc * dir, y - 24 * sc);
-    ctx.lineTo(x - 7 * sc * dir, y - 7);
-    ctx.lineTo(x - 22 * sc * dir, y - 12);
-    ctx.lineTo(x - 18 * sc * dir, y);
-    ctx.lineTo(x - 22 * sc * dir, y + 12);
-    ctx.lineTo(x - 7 * sc * dir, y + 7);
-    ctx.lineTo(x - 15 * sc * dir, y + 24 * sc);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-  } else if (unit.shape === 'tu160' || unit.shape === 'f14') {
-    ctx.beginPath();
-    ctx.moveTo(x + 36 * sc * dir, y);
-    ctx.lineTo(x + 12 * sc * dir, y - 4);
-    ctx.lineTo(x - 14 * sc * dir, y - 22 * sc);
-    ctx.lineTo(x - 24 * sc * dir, y - 15 * sc);
-    ctx.lineTo(x - 13 * sc * dir, y - 4);
-    ctx.lineTo(x - 32 * sc * dir, y - 12);
-    ctx.lineTo(x - 28 * sc * dir, y);
-    ctx.lineTo(x - 32 * sc * dir, y + 12);
-    ctx.lineTo(x - 13 * sc * dir, y + 4);
-    ctx.lineTo(x - 24 * sc * dir, y + 15 * sc);
-    ctx.lineTo(x - 14 * sc * dir, y + 22 * sc);
-    ctx.lineTo(x + 12 * sc * dir, y + 4);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = acc;
-    ctx.fillRect(x - 21 * sc * dir, y - 8, 6, 4);
-    ctx.fillRect(x - 21 * sc * dir, y + 4, 6, 4);
-  } else if (unit.shape === 'f22' || unit.shape === 'su57' || unit.shape === 'f15c') {
-    ctx.beginPath();
-    ctx.moveTo(x + 33 * sc * dir, y);
-    ctx.lineTo(x + 10 * sc * dir, y - 5);
-    ctx.lineTo(x - 18 * sc * dir, y - 18 * sc);
-    ctx.lineTo(x - 26 * sc * dir, y - 12 * sc);
-    ctx.lineTo(x - 14 * sc * dir, y - 4);
-    ctx.lineTo(x - 28 * sc * dir, y - 11);
-    ctx.lineTo(x - 26 * sc * dir, y);
-    ctx.lineTo(x - 28 * sc * dir, y + 11);
-    ctx.lineTo(x - 14 * sc * dir, y + 4);
-    ctx.lineTo(x - 26 * sc * dir, y + 12 * sc);
-    ctx.lineTo(x - 18 * sc * dir, y + 18 * sc);
-    ctx.lineTo(x + 10 * sc * dir, y + 5);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-  } else if (unit.shape === 'mig21') {
-    ctx.beginPath();
-    ctx.moveTo(x + 36 * sc * dir, y);
-    ctx.lineTo(x + 18 * sc * dir, y - 3.5);
-    ctx.lineTo(x - 10 * sc * dir, y - 16 * sc);
-    ctx.lineTo(x - 22 * sc * dir, y - 13 * sc);
-    ctx.lineTo(x - 14 * sc * dir, y - 3.5);
-    ctx.lineTo(x - 29 * sc * dir, y - 9);
-    ctx.lineTo(x - 27 * sc * dir, y);
-    ctx.lineTo(x - 29 * sc * dir, y + 9);
-    ctx.lineTo(x - 14 * sc * dir, y + 3.5);
-    ctx.lineTo(x - 22 * sc * dir, y + 13 * sc);
-    ctx.lineTo(x - 10 * sc * dir, y + 16 * sc);
-    ctx.lineTo(x + 18 * sc * dir, y + 3.5);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = acc;
-    ctx.beginPath();
-    ctx.moveTo(x + 36 * sc * dir, y);
-    ctx.lineTo(x + 28 * sc * dir, y - 2.5);
-    ctx.lineTo(x + 28 * sc * dir, y + 2.5);
-    ctx.closePath(); ctx.fill();
-  } else if (unit.shape === 'mig17') {
-    ctx.beginPath();
-    ctx.moveTo(x + 28 * sc * dir, y);
-    ctx.arc(x + 24 * sc * dir, y, 4, -Math.PI / 2, Math.PI / 2);
-    ctx.lineTo(x + 6 * sc * dir, y + 4);
-    ctx.lineTo(x - 16 * sc * dir, y + 15 * sc);
-    ctx.lineTo(x - 24 * sc * dir, y + 10 * sc);
-    ctx.lineTo(x - 12 * sc * dir, y + 3.5);
-    ctx.lineTo(x - 27 * sc * dir, y);
-    ctx.lineTo(x - 12 * sc * dir, y - 3.5);
-    ctx.lineTo(x - 24 * sc * dir, y - 10 * sc);
-    ctx.lineTo(x - 16 * sc * dir, y - 15 * sc);
-    ctx.lineTo(x + 6 * sc * dir, y - 4);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-  } else if (unit.shape === 'typhoon' || unit.shape === 'j20' || unit.shape === 'rafale') {
-    ctx.beginPath();
-    ctx.moveTo(x + 32 * sc * dir, y);
-    ctx.lineTo(x + 12 * sc * dir, y - 8 * dir);
-    ctx.lineTo(x + 16 * sc * dir, y - 3);
-    ctx.lineTo(x - 22 * sc * dir, y - 17 * sc);
-    ctx.lineTo(x - 25 * sc * dir, y - 4);
-    ctx.lineTo(x - 25 * sc * dir, y + 4);
-    ctx.lineTo(x - 25 * sc * dir, y + 17 * sc);
-    ctx.lineTo(x + 16 * sc * dir, y + 3);
-    ctx.lineTo(x + 12 * sc * dir, y + 8 * dir);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = acc;
-    ctx.beginPath();
-    ctx.moveTo(x - 16 * sc * dir, y);
-    ctx.lineTo(x - 27 * sc * dir, y - 11);
-    ctx.lineTo(x - 25 * sc * dir, y);
-    ctx.closePath(); ctx.fill();
-  } else if (unit.shape === 'b52' || unit.shape === 'b17') {
-    ctx.beginPath();
-    ctx.moveTo(x + 34 * sc * dir, y);
-    ctx.lineTo(x + 8 * sc * dir, y - 4);
-    ctx.lineTo(x - 24 * sc * dir, y - 24 * sc);
-    ctx.lineTo(x - 28 * sc * dir, y - 3);
-    ctx.lineTo(x - 35 * sc * dir, y - 13);
-    ctx.lineTo(x - 33 * sc * dir, y + 3);
-    ctx.lineTo(x - 24 * sc * dir, y + 24 * sc);
-    ctx.lineTo(x + 8 * sc * dir, y + 4);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = acc;
-    ctx.fillRect(x - 2 * dir, y - 15 * sc, 6, 4);
-    ctx.fillRect(x - 2 * dir, y + 11 * sc, 6, 4);
-  } else {
-    ctx.beginPath();
-    ctx.moveTo(x + 30 * sc * dir, y);
-    ctx.lineTo(x + 6 * sc * dir, y - 4);
-    ctx.lineTo(x - 20 * sc * dir, y - 16 * sc);
-    ctx.lineTo(x - 26 * sc * dir, y - 3);
-    ctx.lineTo(x - 26 * sc * dir, y + 3);
-    ctx.lineTo(x - 20 * sc * dir, y + 16 * sc);
-    ctx.lineTo(x + 6 * sc * dir, y + 4);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-    if (unit.shape === 'p51') {
-      ctx.strokeStyle = '#fde047';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(x + 31 * sc * dir, y - 8);
-      ctx.lineTo(x + 31 * sc * dir, y + 8);
-      ctx.stroke();
-    } else {
-      ctx.fillStyle = acc;
-      ctx.beginPath();
-      ctx.moveTo(x - 16 * sc * dir, y);
-      ctx.lineTo(x - 26 * sc * dir, y - 10);
-      ctx.lineTo(x - 24 * sc * dir, y);
-      ctx.closePath(); ctx.fill();
-    }
-  }
-}
-
-function drawNavalShape(x, y, unit, armor, isEnemy, isAlive){
-  const dir = isEnemy ? -1 : 1;
-  const sc = unit.lenScale || 1;
-  const col = !isAlive ? '#52525b' : (isEnemy ? '#b91c1c' : unit.bodyColor);
-  const acc = !isAlive ? '#71717a' : (isEnemy ? '#fca5a5' : armor.accent);
-
-  if (unit.mode === 'surface') {
-    ctx.fillStyle = col;
-    ctx.strokeStyle = acc; ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    if (unit.shape === 'zumwalt') {
-      ctx.moveTo(x - 35 * sc, y - 3);
-      ctx.lineTo(x + 21 * sc, y - 7);
-      ctx.lineTo(x + 39 * sc, y + 3);
-      ctx.lineTo(x + 24 * sc, y + 7);
-      ctx.lineTo(x - 31 * sc, y + 7);
-    } else if (unit.shape === 'iowa' || unit.shape === 'yamato') {
-      ctx.moveTo(x - 38 * sc, y - 5);
-      ctx.lineTo(x + 27 * sc, y - 5);
-      ctx.lineTo(x + 42 * sc, y + 1);
-      ctx.lineTo(x + 27 * sc, y + 8);
-      ctx.lineTo(x - 34 * sc, y + 8);
-    } else {
-      ctx.moveTo(x - 34 * sc, y - 5);
-      ctx.lineTo(x + 24 * sc, y - 5);
-      ctx.lineTo(x + 38 * sc, y - 1);
-      ctx.lineTo(x + 26 * sc, y + 7);
-      ctx.lineTo(x - 30 * sc, y + 7);
-    }
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-
-    if (unit.shape === 'zumwalt') {
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.moveTo(x - 14 * sc, y - 3);
-      ctx.lineTo(x - 5 * sc, y - 15);
-      ctx.lineTo(x + 12 * sc, y - 13);
-      ctx.lineTo(x + 16 * sc, y - 5);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if (unit.shape === 'yamato') {
-      ctx.fillStyle = '#e2e8f0';
-      ctx.fillRect(x - 14 * sc, y - 15, 22 * sc, 10);
-      ctx.fillRect(x - 6 * sc, y - 23, 9 * sc, 8);
-      ctx.fillStyle = acc;
-      ctx.fillRect(x + 14 * sc, y - 10, 11 * sc, 5);
-      ctx.fillRect(x + 4 * sc, y - 10, 9 * sc, 5);
-      ctx.fillRect(x - 27 * sc, y - 10, 11 * sc, 5);
-    } else if (unit.shape === 'iowa') {
-      ctx.fillStyle = '#e2e8f0';
-      ctx.fillRect(x - 16 * sc, y - 14, 24 * sc, 9);
-      ctx.fillRect(x - 6 * sc, y - 21, 10 * sc, 7);
-      ctx.fillStyle = acc;
-      ctx.fillRect(x + 12 * sc, y - 9, 10 * sc, 4);
-      ctx.fillRect(x - 26 * sc, y - 9, 10 * sc, 4);
-    } else if (unit.shape === 'kongo' || unit.shape === 't052d') {
-      ctx.fillStyle = '#e2e8f0';
-      ctx.fillRect(x - 15 * sc, y - 12, 12 * sc, 7);
-      ctx.fillRect(x + 2 * sc, y - 15, 10 * sc, 10);
-      ctx.fillStyle = acc;
-      ctx.fillRect(x - 2 * sc, y - 11, 4 * sc, 6);
-      ctx.strokeStyle = acc;
-      ctx.beginPath();
-      ctx.moveTo(x + 7 * sc, y - 15); ctx.lineTo(x + 7 * sc, y - 25);
-      ctx.moveTo(x + 3 * sc, y - 20); ctx.lineTo(x + 11 * sc, y - 20);
-      ctx.stroke();
-    } else {
-      ctx.fillStyle = '#e2e8f0';
-      ctx.fillRect(x - 12 * sc, y - 13, 18 * sc, 8);
-      ctx.fillRect(x - 4 * sc, y - 19, 8 * sc, 6);
-      ctx.strokeStyle = acc;
-      ctx.beginPath();
-      ctx.moveTo(x, y - 19); ctx.lineTo(x, y - 27);
-      ctx.moveTo(x - 5, y - 23); ctx.lineTo(x + 5, y - 23);
-      ctx.stroke();
-    }
-  } else {
-    const subRy = unit.shape === 'typhoon_sub' ? 12 : 10;
-    ctx.fillStyle = col;
-    ctx.strokeStyle = acc; ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.ellipse(x, y, 35 * sc, subRy, 0, 0, Math.PI * 2);
-    ctx.fill(); ctx.stroke();
-
-    const sailW = (unit.shape === 'ohio' || unit.shape === 'yasenm' || unit.shape === 'typhoon_sub') ? 17 : (unit.shape === 'astute' || unit.shape === 'virginia' ? 14 : 11);
-    const sailH = unit.shape === 'yasenm' ? 9.5 : 8;
-    ctx.fillStyle = acc;
-    ctx.beginPath();
-    ctx.roundRect(x - sailW / 2 + 4 * dir, y - subRy - sailH + 1, sailW, sailH, 2);
-    ctx.fill();
-
-    if (unit.shape === 'virginia' || unit.shape === 'yasenm') {
-      ctx.fillStyle = col;
-      ctx.fillRect(x - 4 * dir, y - 2, 10 * sc, 3);
-    }
-
-    ctx.fillStyle = '#cbd5e1';
-    ctx.beginPath();
-    ctx.moveTo(x - 31 * sc * dir, y);
-    ctx.lineTo(x - 38 * sc * dir, y - 9);
-    ctx.lineTo(x - 36 * sc * dir, y);
-    ctx.lineTo(x - 38 * sc * dir, y + 9);
-    ctx.closePath(); ctx.fill();
-  }
-}
-
-function drawHellBoss(x, y, isAlive){
-  const phase = isAlive ? getBossPhase() : 0;
-  ctx.fillStyle = !isAlive ? '#27272a' : (phase === 3 ? '#991b1b' : (phase === 2 ? '#7f1d1d' : '#450a0a'));
-  ctx.strokeStyle = !isAlive ? '#52525b' : (phase === 3 ? '#ff4d4d' : (phase === 2 ? '#fb923c' : '#f87171'));
-  ctx.lineWidth = phase === 3 ? 3.2 : (phase === 2 ? 2.6 : 2);
+  ctx.fillStyle = '#38bdf8';
   ctx.beginPath();
-  ctx.roundRect(x - 34, y - 34, 68, 72, 8);
-  ctx.fill(); ctx.stroke();
-
-  ctx.fillStyle = !isAlive ? '#52525b' : (phase === 3 ? '#ff4d4d' : (phase === 2 ? '#fb923c' : '#ef4444'));
-  ctx.beginPath();
-  ctx.arc(x + 4, y + 2, 12, 0, Math.PI * 2);
+  ctx.ellipse(8, -2, 7, 3, -0.15, 0, Math.PI * 2);
   ctx.fill();
 
-  const offsets = [-22, 0, 22];
-  offsets.forEach((off, idx) => {
-    const ready = bossBarrelCd[idx] === 0;
-    ctx.fillStyle = !isAlive ? '#52525b' : (ready ? '#fca5a5' : '#991b1b');
-    ctx.fillRect(x - 66, y + off - 4, 34, 8);
-    ctx.fillStyle = ready ? '#fef08a' : '#7f1d1d';
-    ctx.fillRect(x - 70, y + off - 5, 5, 10);
-  });
-
-  ctx.fillStyle = phase === 3 ? '#ff7b72' : (phase === 2 ? '#fdba74' : '#fca5a5');
-  ctx.font = 'bold 11px Arial';
-  const badge = phase === 3 ? 'BOSS PHASE 3!' : (phase === 2 ? 'BOSS PHASE 2' : 'BOSS 50000 HP');
-  ctx.fillText(badge, x - 48, y - 42);
+  ctx.restore();
 }
 
-function drawMatchSummaryBox(){
-  if (!matchSummary) return;
-  const hasPerUnit = matchSummary.perUnit && matchSummary.perUnit.length > 0;
-  const w = 390, h = hasPerUnit ? 156 : 112;
-  const x = (cv.width - w) / 2, y = (cv.height - h) / 2;
-  ctx.fillStyle = 'rgba(13, 17, 23, 0.94)';
-  ctx.strokeStyle = matchSummary.won ? '#3fb950' : '#f85149';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, 8);
-  ctx.fill(); ctx.stroke();
+function drawNavalShape(x, y, dir, lenScale, bodyColor, accent, isSub){
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(dir * lenScale, 1);
 
-  ctx.fillStyle = matchSummary.won ? '#3fb950' : '#ff7b72';
-  ctx.font = 'bold 14px Arial';
-  ctx.fillText(matchSummary.title, x + 16, y + 26);
+  if (!isSub) {
+    ctx.strokeStyle = 'rgba(125,211,252,0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.ellipse(0, 8, 38, 7, 0, 0, Math.PI * 2);
+    ctx.stroke();
 
-  ctx.fillStyle = '#e2e8f0';
-  ctx.font = '12px Arial';
-  ctx.fillText(`Tổng sát thương gây ra: ${matchSummary.dmgDealt} dmg`, x + 16, y + 50);
+    ctx.fillStyle = bodyColor;
+    ctx.beginPath();
+    ctx.moveTo(-34, -4);
+    ctx.lineTo(36, -4);
+    ctx.lineTo(27, 8);
+    ctx.lineTo(-28, 8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
 
-  let curY = y + 70;
-  if (hasPerUnit) {
-    matchSummary.perUnit.forEach(line => {
-      ctx.fillStyle = '#93c5fd';
-      ctx.font = '11px Arial';
-      ctx.fillText(line, x + 16, curY);
-      curY += 16;
-    });
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillRect(-10, -13, 18, 9);
+    ctx.fillRect(-3, -19, 5, 6);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillRect(14, -8, 10, 4);
+    ctx.fillRect(-24, -8, 10, 4);
   } else {
-    ctx.fillText(matchSummary.note, x + 16, curY);
-    curY += 20;
+    ctx.fillStyle = bodyColor;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 34, 9.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(-5, -16, 11, 8);
+    ctx.strokeStyle = '#94a3b8';
+    ctx.beginPath();
+    ctx.moveTo(1, -16);
+    ctx.lineTo(1, -23);
+    ctx.lineTo(6, -23);
+    ctx.stroke();
   }
 
-  ctx.fillStyle = '#8b949e';
-  ctx.font = '11px Arial';
-  ctx.fillText('Bấm "Chạy thử" hoặc "Hồi máu & Sửa nòng" để tái đấu', x + 16, y + h - 12);
+  ctx.restore();
+}
+
+function drawUnitByData(x, y, dir, u, ar, cannonObj, isHeavy, hpRatio){
+  if (u.mode === 'land') {
+    drawTankShape(x, y, dir, u.lenScale || 1, u.bodyColor, ar.accent, cannonObj ? cannonObj.len : 34, cannonObj ? cannonObj.thick : 5, isHeavy);
+  } else if (u.mode === 'air') {
+    drawPlaneShape(x, y, dir, u.lenScale || 1, u.bodyColor, ar.accent);
+  } else {
+    drawNavalShape(x, y, dir, u.lenScale || 1, u.bodyColor, ar.accent, u.mode === 'sub');
+  }
+
+  if (typeof hpRatio === 'number') {
+    ctx.fillStyle = 'rgba(15,23,42,0.85)';
+    ctx.fillRect(x - 20, y - 28, 40, 4);
+    ctx.fillStyle = hpRatio > 0.45 ? '#22c55e' : '#ef4444';
+    ctx.fillRect(x - 20, y - 28, 40 * Math.max(0, Math.min(1, hpRatio)), 4);
+  }
+}
+
+function drawBoss(){
+  const phase = getBossPhase();
+  ctx.save();
+  ctx.translate(bossX, bossY);
+
+  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.beginPath();
+  ctx.ellipse(0, 42, 58, 12, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = phase === 3 ? '#450a0a' : (phase === 2 ? '#27173a' : '#1e293b');
+  ctx.strokeStyle = phase === 3 ? '#ef4444' : (phase === 2 ? '#a855f7' : '#f97316');
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(-46, -26, 92, 62, 12);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = phase === 3 ? '#dc2626' : '#f97316';
+  for (let i = -1; i <= 1; i++) {
+    ctx.fillRect(-68, i * 22 - 5, 26, 10);
+  }
+
+  ctx.fillStyle = phase === 3 ? '#fef08a' : '#38bdf8';
+  ctx.beginPath();
+  ctx.arc(-10, 4, 11, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+
+  if (bossLaserWarnTimer > 0) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(248, 113, 113, 0.75)';
+    ctx.setLineDash([8, 6]);
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(bossX - 50, bossY);
+    ctx.lineTo(40, bossY);
+    ctx.stroke();
+    ctx.restore();
+  }
+  if (bossLaserBeamTimer > 0) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(239, 68, 68, 0.45)';
+    ctx.fillRect(40, bossY - 14, bossX - 80, 28);
+    ctx.fillStyle = '#fef08a';
+    ctx.fillRect(40, bossY - 4, bossX - 80, 8);
+    ctx.restore();
+  }
+}
+
+function drawEndlessMap(){
+  const grad = ctx.createLinearGradient(0, 0, 0, cv.height);
+  grad.addColorStop(0, '#0f172a');
+  grad.addColorStop(1, '#1e293b');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 34;
+  ctx.beginPath();
+  TD_WAYPOINTS.forEach((p, idx) => {
+    if (idx === 0) ctx.moveTo(p.x, p.y);
+    else ctx.lineTo(p.x, p.y);
+  });
+  ctx.stroke();
+
+  ctx.strokeStyle = '#475569';
+  ctx.setLineDash([10, 10]);
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.fillStyle = '#7f1d1d';
+  ctx.strokeStyle = '#f87171';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(618, 92, 74, 66, 8);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#fecaca';
+  ctx.font = 'bold 11px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText(lang === 'en' ? 'ENEMY BASE' : 'CĂN CỨ ĐỊCH', 655, 122);
+  ctx.fillText(`WAVE ${tdWave}`, 655, 138);
+
+  ctx.fillStyle = '#14532d';
+  ctx.strokeStyle = '#4ade80';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(24, 110, 78, 70, 8);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#dcfce7';
+  ctx.fillText(lang === 'en' ? 'MY BASE' : 'CĂN CỨ TA', 63, 138);
+  ctx.fillText(`${Math.max(0, tdBaseHp)}/${TD_BASE_MAX_HP}`, 63, 156);
+
+  TD_BUILD_SLOTS.forEach((s, idx) => {
+    const occupied = tdPlacedTowers.some(t => t.slotIdx === idx);
+    const hovered = idx === hoveredTdSlot;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, hovered ? 13 : 10, 0, Math.PI * 2);
+    if (occupied) {
+      ctx.fillStyle = tdToolMode === 'sell' ? 'rgba(225,29,72,0.35)' : 'rgba(56,189,248,0.22)';
+      ctx.strokeStyle = tdToolMode === 'sell' ? '#fb7185' : '#38bdf8';
+    } else {
+      ctx.fillStyle = hovered ? 'rgba(74,222,128,0.32)' : 'rgba(148,163,184,0.16)';
+      ctx.strokeStyle = hovered ? '#4ade80' : '#64748b';
+    }
+    ctx.lineWidth = hovered ? 2.5 : 1.5;
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  for (const tw of tdPlacedTowers) {
+    const spec = ENDLESS_ROSTER[tw.rosterIdx];
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(tw.x, tw.y, 14, 0, Math.PI * 2);
+    ctx.fillStyle = tw.stunTimer > 0 ? 'rgba(125,211,252,0.28)' : 'rgba(15,23,42,0.88)';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = tw.stunTimer > 0 ? '#7dd3fc' : spec.color;
+    ctx.stroke();
+
+    ctx.fillStyle = tw.stunTimer > 0 ? '#7dd3fc' : '#f8fafc';
+    ctx.font = 'bold 9px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(spec.name, tw.x, tw.y + 3);
+    if (tw.stunTimer > 0) {
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText(`${lang === 'en' ? 'STUN' : 'KHỰNG'} ${(tw.stunTimer / FPS).toFixed(1)}s`, tw.x, tw.y - 17);
+    }
+    ctx.restore();
+  }
+
+  for (const en of tdEnemies) {
+    const r = en.isBoss ? 22 : 13;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(en.x, en.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = en.color;
+    ctx.fill();
+    ctx.lineWidth = en.isBoss ? 3 : 2;
+    ctx.strokeStyle = en.stunTimer > 0 ? '#7dd3fc' : '#090d12';
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 9px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(en.isBoss ? en.name : (lang === 'en' ? 'FICTION' : 'TĂNG ẢO'), en.x, en.y + 3);
+
+    const bw = en.isBoss ? 44 : 26;
+    ctx.fillStyle = 'rgba(15,23,42,0.85)';
+    ctx.fillRect(en.x - bw / 2, en.y - r - 8, bw, 4);
+    ctx.fillStyle = en.isBoss ? '#f43f5e' : '#ef4444';
+    ctx.fillRect(en.x - bw / 2, en.y - r - 8, bw * Math.max(0, Math.min(1, en.hp / en.maxHp)), 4);
+
+    if (en.stunTimer > 0) {
+      ctx.fillStyle = '#7dd3fc';
+      ctx.fillText(`${lang === 'en' ? 'STUN' : 'KHỰNG'} ${(en.stunTimer / FPS).toFixed(1)}s`, en.x, en.y - r - 12);
+    }
+    ctx.restore();
+  }
+
+  for (const pr of tdProjectiles) {
+    ctx.fillStyle = pr.color;
+    ctx.beginPath();
+    ctx.arc(pr.x, pr.y, pr.heavy ? 4.5 : 3.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
 }
 
 function draw(){
-  const u = getUnit(), ar = getArmor();
-  const eu = getEnemyUnit(), ear = getEnemyArmor();
-  const bossPhase = (battleMode === 'hell' && bossHp > 0) ? getBossPhase() : 1;
-
   ctx.save();
   if (shakeTimer > 0) {
-    ctx.translate((Math.random() - 0.5) * (bossPhase === 3 ? 10 : 7), (Math.random() - 0.5) * (bossPhase === 3 ? 10 : 7));
+    ctx.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6);
   }
-  ctx.clearRect(-10, -10, cv.width + 20, cv.height + 20);
-  ctx.fillStyle = bossPhase === 3 ? '#3b0a14' : (bossPhase === 2 ? '#1e1b4b' : '#172554');
-  ctx.fillRect(0, 0, cv.width, 185);
-  ctx.fillStyle = '#365314'; ctx.fillRect(0, 185, cv.width, 71);
-  ctx.fillStyle = '#0c4a6e'; ctx.fillRect(0, 256, cv.width, 94);
+  ctx.clearRect(0, 0, cv.width, cv.height);
 
-  drawSeaWaves(bossPhase);
-  drawTerrainMounds();
+  if (battleMode === 'endless') {
+    drawEndlessMap();
+  } else {
+    const sky = ctx.createLinearGradient(0, 0, 0, 215);
+    sky.addColorStop(0, '#0f172a');
+    sky.addColorStop(1, '#1e293b');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, cv.width, 215);
 
-  if (battleMode === 'hell') {
-    if (bossLaserWarnTimer > 0 && Math.floor(bossLaserWarnTimer / 5) % 2 === 0) {
-      ctx.save();
-      ctx.strokeStyle = bossPhase === 3 ? 'rgba(255, 77, 77, 0.85)' : 'rgba(251, 146, 60, 0.75)';
-      ctx.setLineDash([8, 6]);
-      ctx.lineWidth = bossPhase === 3 ? 2.6 : 2;
+    const ground = ctx.createLinearGradient(0, 215, 0, 275);
+    ground.addColorStop(0, '#365314');
+    ground.addColorStop(1, '#3f6212');
+    ctx.fillStyle = ground;
+    ctx.fillRect(0, 215, cv.width, 60);
+
+    TERRAIN_MOUNDS.forEach(m => {
+      ctx.fillStyle = 'rgba(20, 83, 45, 0.55)';
       ctx.beginPath();
-      ctx.moveTo(70, 185); ctx.lineTo(bossX - 30, bossY);
-      ctx.moveTo(70, 256); ctx.lineTo(bossX - 30, bossY);
+      ctx.ellipse(m.x, m.y, m.rx, m.ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    const sea = ctx.createLinearGradient(0, 275, 0, cv.height);
+    sea.addColorStop(0, '#0369a1');
+    sea.addColorStop(1, '#082f49');
+    ctx.fillStyle = sea;
+    ctx.fillRect(0, 275, cv.width, cv.height - 275);
+
+    if (battleMode === 'hell') {
+      hellSquadCfg.forEach((slot) => {
+        if (slot.hp <= 0) return;
+        const su = UNITS[slot.hull][slot.unitIdx];
+        const sar = ARMORS[slot.hull][slot.armorIdx];
+        drawUnitByData(slot.x, slot.y, slot.dir, su, sar, CANNONS[slot.wepIdx] || CANNONS[2], true, slot.hp / slot.maxHp);
+      });
+      drawBoss();
+    } else {
+      const u = getUnit(), ar = getArmor();
+      drawUnitByData(myX, myY, 1, u, ar, CANNONS[cannonIdx], hull === 'naval', myHp / myMaxHp);
+
+      if (battleMode === 'normal') {
+        drawTankShape(enX, enY, -1, 1.15, '#7f1d1d', '#fca5a5', 42, 6, true);
+      } else {
+        const eu = getEnemyUnit(), ear = getEnemyArmor();
+        drawUnitByData(enX, enY, -1, eu, ear, CANNONS[2], eHull === 'naval', enHp / enMaxHp);
+      }
+    }
+
+    shots.forEach(s => {
+      ctx.save();
+      ctx.strokeStyle = s.col;
+      ctx.lineWidth = s.thick || 3;
+      ctx.beginPath();
+      ctx.moveTo(s.x1, s.y1);
+      ctx.lineTo(s.x2, s.y2);
       ctx.stroke();
       ctx.restore();
-    } else if (bossLaserBeamTimer > 0) {
-      ctx.strokeStyle = bossPhase === 3 ? '#ff4d4d' : '#fb923c';
-      ctx.lineWidth = bossPhase === 3 ? 8 : 6;
-      ctx.beginPath();
-      ctx.moveTo(70, 215);
-      ctx.lineTo(bossX - 30, bossY);
-      ctx.stroke();
-    }
-
-    hellSquadCfg.forEach(s => {
-      const su = UNITS[s.hull][s.unitIdx];
-      const sar = ARMORS[s.hull][s.armorIdx];
-      if (su.mode === 'land') drawTankShape(s.x, s.y, su, sar, false, s.hp > 0);
-      else if (su.mode === 'air') drawPlaneShape(s.x, s.y, su, sar, false, s.hp > 0);
-      else drawNavalShape(s.x, s.y, su, sar, false, s.hp > 0);
-      drawMiniHpBar(s.x, s.y - 28, s.hp, s.maxHp, false);
     });
-    drawHellBoss(bossX, bossY, bossHp > 0);
-  } else {
-    if (u.mode === 'land') drawTankShape(myX, myY, u, ar, false, myHp > 0);
-    else if (u.mode === 'air') drawPlaneShape(myX, myY, u, ar, false, myHp > 0);
-    else drawNavalShape(myX, myY, u, ar, false, myHp > 0);
-    drawMiniHpBar(myX, myY - 30, myHp, myMaxHp, false);
-
-    if (activeSkillTimer > 0) {
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(myX, myY, 34, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    if (battleMode === 'sim' || battleMode === 'test') {
-      if (eu.mode === 'land') drawTankShape(enX, enY, eu, ear, true, enHp > 0);
-      else if (eu.mode === 'air') drawPlaneShape(enX, enY, eu, ear, true, enHp > 0);
-      else drawNavalShape(enX, enY, eu, ear, true, enHp > 0);
-      drawMiniHpBar(enX, enY - 30, enHp, enMaxHp, true);
-      ctx.fillStyle = '#fca5a5';
-      ctx.font = 'bold 11px Arial';
-      ctx.fillText(getEnemyName().toUpperCase(), enX - 54, enY - 36);
-    } else {
-      ctx.fillStyle = enHp > 0 ? '#7f1d1d' : '#3f3f46';
-      ctx.fillRect(enX - 34, enY - 14, 68, 24);
-      ctx.fillRect(enX - 18, enY - 28, 36, 15);
-      ctx.fillStyle = '#18181b'; ctx.fillRect(enX - 36, enY + 8, 72, 10);
-      ctx.fillStyle = '#fca5a5'; ctx.fillRect(enX - 64, enY - 22, 46, 7);
-      drawMiniHpBar(enX, enY - 40, enHp, enMaxHp, true);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Arial';
-      ctx.fillText('TĂNG HẠNG NẶNG', enX - 48, enY - 46);
-    }
   }
 
   shockwaves.forEach(sw => {
     ctx.save();
-    ctx.globalAlpha = Math.max(0, sw.life / 20);
     ctx.strokeStyle = sw.col;
-    ctx.lineWidth = 2;
+    ctx.globalAlpha = Math.max(0, sw.life / 20);
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
     ctx.stroke();
     ctx.restore();
   });
 
-  particles.forEach(pt => {
-    ctx.globalAlpha = Math.max(0, Math.min(1, pt.life / 24));
-    ctx.fillStyle = pt.col;
+  particles.forEach(p => {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, p.life / 28);
+    ctx.fillStyle = p.col;
     ctx.beginPath();
-    ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
     ctx.fill();
+    ctx.restore();
   });
-  ctx.globalAlpha = 1;
 
-  shots.forEach(p => {
-    ctx.fillStyle = p.color;
-    if (p.isHeavyMissile) {
-      ctx.fillRect(p.x - 10, p.y - 4, 20, 8);
-    } else {
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.isCrit ? 6.5 : (p.dmg <= 20 ? 3 : 4.5), 0, Math.PI * 2); ctx.fill();
+  popups.forEach(p => {
+    ctx.save();
+    ctx.font = 'bold 12px Arial';
+    ctx.fillStyle = p.col;
+    ctx.textAlign = 'center';
+    ctx.fillText(p.txt, p.x, p.y);
+    ctx.restore();
+  });
+
+  if (matchSummary) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(9, 13, 18, 0.88)';
+    ctx.fillRect(80, 48, 560, 254);
+    ctx.strokeStyle = matchSummary.won ? '#eab308' : '#f85149';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(80, 48, 560, 254);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = matchSummary.won ? '#4ade80' : '#f87171';
+    ctx.font = 'bold 21px Arial';
+    ctx.fillText(matchSummary.title, 360, 84);
+
+    if (matchSummary.achievementUnlocked) {
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'bold 14px Arial';
+      ctx.fillText(t('achBadgeTag'), 360, 108);
     }
-  });
 
-  if (battleMode === 'hell' && bossHp > 0 && bossPhase >= 2 && rainDrops.length > 0) {
-    ctx.strokeStyle = bossPhase === 3 ? 'rgba(253,186,116,0.42)' : 'rgba(186,230,253,0.32)';
-    ctx.lineWidth = bossPhase === 3 ? 1.3 : 1;
-    rainDrops.forEach(rd => {
-      ctx.beginPath();
-      ctx.moveTo(rd.x, rd.y);
-      ctx.lineTo(rd.x + rd.vx * 1.4, rd.y + rd.vy * 1.2);
-      ctx.stroke();
-    });
+    ctx.fillStyle = '#f0f6fc';
+    ctx.font = 'bold 13px Arial';
+    const statLine = matchSummary.isEndless
+      ? (lang === 'en'
+        ? `Defeated: ${matchSummary.dmgDealt} • Wave ${tdWave} • Base ${tdBaseHp}/${TD_BASE_MAX_HP} HP`
+        : `Đã hạ: ${matchSummary.dmgDealt} địch • Đạt Wave ${tdWave} • Căn cứ còn ${tdBaseHp}/${TD_BASE_MAX_HP} HP`)
+      : (lang === 'en'
+        ? `Total Damage Dealt: ${matchSummary.dmgDealt.toLocaleString()}`
+        : `Tổng sát thương gây ra: ${matchSummary.dmgDealt.toLocaleString()}`);
+    ctx.fillText(statLine, 360, matchSummary.achievementUnlocked ? 132 : 114);
+
+    ctx.fillStyle = '#c9d1d9';
+    ctx.font = '12px Arial';
+    ctx.fillText(matchSummary.note, 360, matchSummary.achievementUnlocked ? 154 : 138);
+
+    if (matchSummary.perUnit && matchSummary.perUnit.length > 0) {
+      matchSummary.perUnit.forEach((line, idx) => {
+        ctx.fillText(line, 360, 176 + idx * 17);
+      });
+    }
+
+    ctx.fillStyle = '#79c0ff';
+    ctx.font = 'bold 12px Arial';
+    ctx.fillText(t('replayPrompt'), 360, 282);
+    ctx.restore();
   }
 
-  popups.forEach(t => {
-    ctx.fillStyle = t.col;
-    ctx.font = 'bold 12px Arial';
-    ctx.fillText(t.txt, t.x, t.y);
-  });
-
-  drawMatchSummaryBox();
   ctx.restore();
+  document.getElementById('hud').textContent = hudMsg;
 }
+
+function loop(){
+  for (let s = 0; s < speedMult; s++) step();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+function setBattleMode(m){
+  battleMode = m;
+  ['mNormal','mSim','mTest','mHell','mEndless'].forEach(id => {
+    document.getElementById(id).className = '';
+  });
+  if (m === 'normal') document.getElementById('mNormal').className = 'mode-active';
+  if (m === 'sim') document.getElementById('mSim').className = 'mode-active';
+  if (m === 'test') document.getElementById('mTest').className = 'mode-active';
+  if (m === 'hell') document.getElementById('mHell').className = 'hell-active';
+  if (m === 'endless') document.getElementById('mEndless').className = 'endless-active';
+
+  if (m === 'hell') {
+    renderHellConfigUI();
+    syncHellHpAndPos();
+  }
+  if (m === 'endless') {
+    resetEndlessState();
+  }
+  syncSlotsAndStats();
+  resetMatch(m === 'endless');
+}
+
+function setHull(h){
+  hull = h; unitIdx = 0; armorIdx = 2;
+  ['bTank','bPlane','bNaval'].forEach(id => document.getElementById(id).className = '');
+  if (h === 'tank') document.getElementById('bTank').className = 'active';
+  if (h === 'plane') document.getElementById('bPlane').className = 'active';
+  if (h === 'naval') document.getElementById('bNaval').className = 'active';
+  populateUI();
+  resetMatch(false);
+}
+
+function setEnemyHull(h){
+  eHull = h; eUnitIdx = 0; eArmorIdx = 2;
+  ['eTank','ePlane','eNaval'].forEach(id => document.getElementById(id).className = '');
+  if (h === 'tank') document.getElementById('eTank').className = 'active';
+  if (h === 'plane') document.getElementById('ePlane').className = 'active';
+  if (h === 'naval') document.getElementById('eNaval').className = 'active';
+  populateUI();
+  resetMatch(false);
+}
+
+document.getElementById('langBtn').onclick = () => {
+  lang = lang === 'vi' ? 'en' : 'vi';
+  document.documentElement.lang = lang;
+  applyStaticLabels();
+  populateUI();
+  if (battleMode === 'hell') renderHellConfigUI();
+  if (battleMode === 'endless') renderEndlessPicker();
+  hudMsg = t('readyMsg');
+};
+
+document.getElementById('mNormal').onclick = () => setBattleMode('normal');
+document.getElementById('mSim').onclick = () => setBattleMode('sim');
+document.getElementById('mTest').onclick = () => setBattleMode('test');
+document.getElementById('mHell').onclick = () => setBattleMode('hell');
+document.getElementById('mEndless').onclick = () => setBattleMode('endless');
+
+document.getElementById('tmStand').onclick = () => {
+  simTankMove = 'stand';
+  document.getElementById('tmStand').className = 'tmove-active';
+  document.getElementById('tmRoam').className = '';
+};
+document.getElementById('tmRoam').onclick = () => {
+  simTankMove = 'roam';
+  document.getElementById('tmRoam').className = 'tmove-active';
+  document.getElementById('tmStand').className = '';
+};
+
+document.getElementById('bTank').onclick = () => setHull('tank');
+document.getElementById('bPlane').onclick = () => setHull('plane');
+document.getElementById('bNaval').onclick = () => setHull('naval');
+
+document.getElementById('eTank').onclick = () => setEnemyHull('tank');
+document.getElementById('ePlane').onclick = () => setEnemyHull('plane');
+document.getElementById('eNaval').onclick = () => setEnemyHull('naval');
+
+unitSel.onchange = () => { unitIdx = Number(unitSel.value); syncSlotsAndStats(); resetMatch(false); };
+armorSel.onchange = () => { armorIdx = Number(armorSel.value); syncSlotsAndStats(); resetMatch(false); };
+enemyUnitSel.onchange = () => { eUnitIdx = Number(enemyUnitSel.value); syncSlotsAndStats(); resetMatch(false); };
+enemyArmorSel.onchange = () => { eArmorIdx = Number(enemyArmorSel.value); syncSlotsAndStats(); resetMatch(false); };
+mgSel.onchange = () => { mgIdx = Number(mgSel.value); syncSlotsAndStats(); };
+cannonSel.onchange = () => { cannonIdx = Number(cannonSel.value); syncSlotsAndStats(); };
+ammoSel.onchange = () => { ammoIdx = Number(ammoSel.value); syncSlotsAndStats(); };
+[pX, pC, pV, nX, nC, nV].forEach(sel => sel.onchange = syncSlotsAndStats);
+
+document.getElementById('runBtn').onclick = () => {
+  if (matchSummary || (battleMode === 'endless' && tdBaseHp <= 0)) {
+    resetMatch(true);
+    hudMsg = lang === 'en' ? 'New match started!' : 'Đã bắt đầu lượt mới!';
+    return;
+  }
+  running = true;
+  hudMsg = lang === 'en' ? 'Battle started! Use [E], [Q]/[X][C][V], [R] or WASD/Arrows.' : 'Đang chiến đấu! Dùng [E], [Q]/[X][C][V], [R] hoặc WASD/mũi tên.';
+};
+
+document.getElementById('resetBtn').onclick = () => resetMatch(battleMode === 'endless');
 
 document.getElementById('spdBtn').onclick = function(){
   speedMult = speedMult === 1 ? 2 : 1;
-  this.textContent = speedMult === 2 ? '⏩ Tốc độ: 2x' : '⏩ Tốc độ: 1x';
-  this.classList.toggle('spd-2x', speedMult === 2);
+  this.textContent = speedMult === 2 ? t('spd2x') : t('spd1x');
+  this.className = speedMult === 2 ? 'ctrl-btn spd-2x' : 'ctrl-btn';
 };
 
 document.getElementById('autoBtn').onclick = function(){
   autoFireTest = !autoFireTest;
-  this.textContent = autoFireTest ? '🎯 Auto-fire: BẬT' : '🎯 Auto-fire: TẮT';
-  this.classList.toggle('on', autoFireTest);
+  this.textContent = autoFireTest ? t('autoOn') : t('autoOff');
+  this.className = autoFireTest ? 'ctrl-btn on' : 'ctrl-btn';
 };
 
 document.getElementById('sndBtn').onclick = function(){
   soundEnabled = !soundEnabled;
-  this.textContent = soundEnabled ? '🔊 Âm thanh: BẬT' : '🔇 Âm thanh: TẮT';
-  this.classList.toggle('on', soundEnabled);
+  this.textContent = soundEnabled ? t('sndOn') : t('sndOff');
+  this.className = soundEnabled ? 'ctrl-btn on' : 'ctrl-btn';
 };
 
 window.addEventListener('keydown', (e) => {
+  keysHeld[e.code] = true;
+  if (battleMode === 'endless') return;
   const k = e.key.toLowerCase();
-  keysHeld[k] = true;
-  if (battleMode === 'hell') return;
-  if (k === 'q') fireTank();
-  else if (k === 'e') fireMG();
-  else if (k === 'r') activateSkill();
-  else if (k === 'x') hull === 'naval' ? fireNavalSlot(0) : firePlaneSlot(0);
-  else if (k === 'c') hull === 'naval' ? fireNavalSlot(1) : firePlaneSlot(1);
-  else if (k === 'v') hull === 'naval' ? fireNavalSlot(2) : firePlaneSlot(2);
+  if (k === 'e') fireMachineGun();
+  else if (k === 'q') fireTankCannon();
+  else if (k === 'x') fireSlotWeapon(0);
+  else if (k === 'c') fireSlotWeapon(1);
+  else if (k === 'v') fireSlotWeapon(2);
+  else if (k === 'r') triggerClassSkill();
 });
+
 window.addEventListener('keyup', (e) => {
-  keysHeld[e.key.toLowerCase()] = false;
+  keysHeld[e.code] = false;
 });
 
-function setBattleMode(mode, activeBtn){
-  battleMode = mode;
-  ['mNormal','mSim','mTest','mHell'].forEach(id => {
-    const el = document.getElementById(id);
-    el.classList.remove('mode-active');
-    el.classList.remove('hell-active');
-  });
-  activeBtn.classList.add(mode === 'hell' ? 'hell-active' : 'mode-active');
-  running = false;
-  document.getElementById('runBtn').textContent = 'Chạy thử';
-  populateUI();
-}
-document.getElementById('mNormal').onclick = function(){ setBattleMode('normal', this); };
-document.getElementById('mSim').onclick = function(){ setBattleMode('sim', this); };
-document.getElementById('mTest').onclick = function(){ setBattleMode('test', this); };
-document.getElementById('mHell').onclick = function(){ setBattleMode('hell', this); };
-
-document.getElementById('tmStand').onclick = () => {
-  simTankMove = 'stand';
-  tmStand.classList.add('tmove-active');
-  tmRoam.classList.remove('tmove-active');
-  renderStats();
-};
-document.getElementById('tmRoam').onclick = () => {
-  simTankMove = 'roam';
-  tmRoam.classList.add('tmove-active');
-  tmStand.classList.remove('tmove-active');
-  renderStats();
-};
-
-function setEnemyHull(type, btn){
-  eHull = type;
-  eUnitIdx = 0;
-  eArmorIdx = 2;
-  ['eTank','ePlane','eNaval'].forEach(id => document.getElementById(id).classList.remove('active'));
-  btn.classList.add('active');
-  populateUI();
-}
-document.getElementById('eTank').onclick = function(){ setEnemyHull('tank', this); };
-document.getElementById('ePlane').onclick = function(){ setEnemyHull('plane', this); };
-document.getElementById('eNaval').onclick = function(){ setEnemyHull('naval', this); };
-enemyUnitSel.onchange = () => { eUnitIdx = Number(enemyUnitSel.value); populateUI(); };
-enemyArmorSel.onchange = () => { eArmorIdx = Number(enemyArmorSel.value); populateUI(); };
-
-document.getElementById('bTank').onclick = () => { hull = 'tank'; unitIdx = 0; armorIdx = 2; document.querySelectorAll('.row button:not([id^="e"])').forEach(b=>b.classList.remove('active')); bTank.classList.add('active'); populateUI(); };
-document.getElementById('bPlane').onclick = () => { hull = 'plane'; unitIdx = 0; armorIdx = 2; document.querySelectorAll('.row button:not([id^="e"])').forEach(b=>b.classList.remove('active')); bPlane.classList.add('active'); populateUI(); };
-document.getElementById('bNaval').onclick = () => { hull = 'naval'; unitIdx = 0; armorIdx = 2; document.querySelectorAll('.row button:not([id^="e"])').forEach(b=>b.classList.remove('active')); bNaval.classList.add('active'); populateUI(); };
-
-unitSel.onchange = () => { unitIdx = Number(unitSel.value); populateUI(); };
-armorSel.onchange = () => { armorIdx = Number(armorSel.value); populateUI(); };
-mgSel.onchange = () => { mgIdx = Number(mgSel.value); populateUI(); };
-cannonSel.onchange = () => { cannonIdx = Number(cannonSel.value); renderStats(); };
-ammoSel.onchange = () => { ammoIdx = Number(ammoSel.value); renderStats(); };
-
-[pX, pC, pV].forEach((sel, idx) => { sel.onchange = () => { pSlots[idx] = Number(sel.value); populateUI(); }; });
-[nX, nC, nV].forEach((sel, idx) => { sel.onchange = () => { nSlots[idx] = Number(sel.value); populateUI(); }; });
-
-document.getElementById('runBtn').onclick = () => {
-  if (matchSummary) {
-    fullReset();
-    running = true;
-    document.getElementById('runBtn').textContent = 'Dừng chạy';
-    return;
-  }
-  running = !running;
-  document.getElementById('runBtn').textContent = running ? 'Dừng chạy' : 'Chạy thử';
-};
-document.getElementById('resetBtn').onclick = fullReset;
-
-(function loop(){ tick(); draw(); requestAnimationFrame(loop); })();
+applyStaticLabels();
 populateUI();
+resetMatch(false);
+loop();
 </script>
 </body>
 </html>
